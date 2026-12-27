@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
+import { AnimatePresence, MotionConfig, motion, useScroll, useSpring } from "framer-motion";
 import { ArrowUp } from "lucide-react";
 import { toast } from "sonner";
 import { apiRequest, DISPLAY_API_URL } from "@/api";
@@ -331,11 +331,12 @@ export default function App() {
   };
 
   return (
+    <MotionConfig reducedMotion="user">
     <TooltipProvider>
       {/* Top Scroll Progress Rail */}
-      <div className="fixed inset-x-0 top-0 z-[120] h-1 bg-cypress/10" aria-hidden="true">
+      <div className="fixed inset-x-0 top-0 z-[120] h-[3px] bg-slate-200/80" aria-hidden="true">
         <motion.div
-          className="h-full origin-left bg-gradient-to-r from-terracotta via-saffron to-verdigris"
+          className="h-full origin-left bg-[#2563EB]"
           style={{ scaleX: smoothProgress }}
         />
       </div>
@@ -406,15 +407,15 @@ export default function App() {
         <ProgressSection progress={progress} />
       </main>
 
-      <footer className="relative z-10 bg-cypress px-5 py-12 text-linen/80">
+      <footer className="relative z-10 bg-cypress px-4 py-10 text-linen/80 sm:px-5 sm:py-12">
         <div className="mx-auto max-w-6xl">
-          <div className="flex flex-wrap items-center justify-between gap-6">
+          <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
             <div>
               <div className="font-display text-2xl font-bold text-ivory">
                 Study<span className="text-terracotta">Sphere</span>
               </div>
-              <p className="mt-1 max-w-lg text-sm text-linen/70">
-                GitHub-ready separated monorepo: React + shadcn/ui + Framer Motion in{" "}
+              <p className="mt-1 max-w-lg text-sm text-linen/75">
+                React + shadcn/ui + Framer Motion in{" "}
                 <code className="rounded bg-ivory/10 px-1.5 py-0.5 font-mono text-xs text-saffron">
                   frontend/
                 </code>{" "}
@@ -425,13 +426,27 @@ export default function App() {
                 .
               </p>
             </div>
-            <div className="flex items-center gap-3 font-mono text-xs">
+            <div className="flex flex-wrap items-center gap-3 font-mono text-xs">
               <a href="#hero" className="text-saffron hover:underline">
                 Back to top ↑
               </a>
               <Separator orientation="vertical" className="h-4 bg-ivory/20" />
-              <span>API: {DISPLAY_API_URL}</span>
+              <span className="break-all">API: {DISPLAY_API_URL}</span>
             </div>
+          </div>
+
+          <Separator className="my-6 bg-ivory/15" />
+
+          <div className="flex flex-col items-center justify-between gap-2 text-center text-sm sm:flex-row sm:text-left">
+            <p className="font-medium text-white">
+              Made by{" "}
+              <span className="font-display font-bold text-[#60A5FA]">
+                Akash Usiyal
+              </span>
+            </p>
+            <p className="font-mono text-xs text-linen/60">
+              © {new Date().getFullYear()} StudySphere
+            </p>
           </div>
         </div>
       </footer>
@@ -440,21 +455,22 @@ export default function App() {
         {showTopBtn && (
           <motion.button
             type="button"
-            initial={{ opacity: 0, scale: 0.8, y: 12 }}
+            initial={{ opacity: 0, scale: 0.85, y: 10 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.8, y: 12 }}
+            exit={{ opacity: 0, scale: 0.85, y: 10 }}
             whileHover={{ scale: 1.08 }}
             whileTap={{ scale: 0.94 }}
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
             aria-label="Scroll back to top"
-            className="fixed bottom-6 left-6 z-40 inline-flex h-11 w-11 items-center justify-center rounded-full border border-border bg-cypress text-saffron shadow-xl"
+            className="fixed bottom-4 left-4 z-40 inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-700 bg-[#0F172A] text-white shadow-xl hover:bg-[#2563EB] sm:bottom-6 sm:left-6 sm:h-11 sm:w-11"
           >
-            <ArrowUp className="h-5 w-5" />
+            <ArrowUp className="h-4 w-4 sm:h-5 sm:w-5" />
           </motion.button>
         )}
       </AnimatePresence>
 
       <Toaster />
     </TooltipProvider>
+    </MotionConfig>
   );
 }

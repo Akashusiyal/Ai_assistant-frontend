@@ -6,11 +6,11 @@ export function Toaster(props) {
       position="bottom-right"
       toastOptions={{
         style: {
-          background: "#102421",
-          color: "#FFFDF8",
-          border: "1px solid rgba(255,253,248,0.14)",
-          borderRadius: "14px",
-          fontFamily: '"Plus Jakarta Sans", sans-serif',
+          background: "#0F172A",
+          color: "#F8FAFC",
+          border: "1px solid rgba(148,163,184,0.22)",
+          borderRadius: "10px",
+          fontFamily: '"IBM Plex Sans", "Segoe UI", system-ui, sans-serif',
           fontSize: "0.87rem",
         },
       }}

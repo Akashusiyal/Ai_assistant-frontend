@@ -53,7 +53,7 @@ export default function ProgressSection({ progress }) {
   return (
     <section
       id="progress"
-      className="relative z-10 border-t border-border bg-secondary/75 px-5 py-24"
+      className="relative z-10 border-t border-border bg-secondary/75 px-4 py-16 sm:px-5 sm:py-24"
     >
       <div className="mx-auto max-w-6xl">
         <motion.div
@@ -67,7 +67,7 @@ export default function ProgressSection({ progress }) {
             <span className="mb-2 block font-mono text-xs font-semibold uppercase tracking-[0.14em] text-terracotta">
               08 · Analytics
             </span>
-            <h2 className="font-display text-4xl font-semibold tracking-tight text-cypress sm:text-5xl">
+            <h2 className="font-display text-4xl font-semibold text-cypress sm:text-5xl">
               My progress
             </h2>
           </div>
@@ -110,7 +110,7 @@ export default function ProgressSection({ progress }) {
           transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
           className="mb-6"
         >
-          <Card ref={cardRef} className="relative p-6 sm:p-8">
+          <Card ref={cardRef} className="relative p-4 sm:p-8">
             <div className="mb-4 flex items-center justify-between gap-2">
               <h3 className="font-display text-2xl font-semibold text-cypress">
                 Quiz Accuracy Trend
@@ -131,16 +131,17 @@ export default function ProgressSection({ progress }) {
                 </p>
               </div>
             ) : (
+              <div className="touch-scroll overflow-x-auto pb-1">
               <svg
-                className="h-[270px] w-full overflow-visible"
+                className="h-[230px] w-full min-w-[440px] overflow-visible sm:h-[270px] sm:min-w-0"
                 viewBox={`0 0 ${W} ${H}`}
                 role="img"
                 aria-label="Quiz accuracy line chart"
               >
                 <defs>
                   <linearGradient id="areaGradShadcn" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#D95D39" stopOpacity="0.28" />
-                    <stop offset="100%" stopColor="#D95D39" stopOpacity="0.02" />
+                    <stop offset="0%" stopColor="#2563EB" stopOpacity="0.22" />
+                    <stop offset="100%" stopColor="#2563EB" stopOpacity="0.01" />
                   </linearGradient>
                 </defs>
 
@@ -153,15 +154,15 @@ export default function ProgressSection({ progress }) {
                         y1={y}
                         x2={W - padR}
                         y2={y}
-                        stroke="#DCD3C2"
+                        stroke="#E2E8F0"
                         strokeDasharray="4 4"
                       />
                       <text
                         x={padL - 10}
                         y={y + 4}
                         textAnchor="end"
-                        fill="#556661"
-                        fontFamily="JetBrains Mono, monospace"
+                        fill="#64748B"
+                        fontFamily="IBM Plex Mono, monospace"
                         fontSize="11"
                       >
                         {val}%
@@ -174,14 +175,14 @@ export default function ProgressSection({ progress }) {
                 <motion.path
                   d={lineD}
                   fill="none"
-                  stroke="#D95D39"
-                  strokeWidth="3.2"
+                  stroke="#2563EB"
+                  strokeWidth="3"
                   strokeLinecap="round"
                   strokeLinejoin="round"
                   initial={{ pathLength: 0 }}
                   whileInView={{ pathLength: 1 }}
                   viewport={{ once: true, amount: 0.25 }}
-                  transition={{ duration: 1.25, ease: [0.16, 1, 0.3, 1] }}
+                  transition={{ duration: 1.15, ease: [0.22, 1, 0.36, 1] }}
                 />
 
                 {pts.map((p) => (
@@ -190,8 +191,8 @@ export default function ProgressSection({ progress }) {
                       x={p.x}
                       y={H - 12}
                       textAnchor="middle"
-                      fill="#556661"
-                      fontFamily="JetBrains Mono, monospace"
+                      fill="#64748B"
+                      fontFamily="IBM Plex Mono, monospace"
                       fontSize="11"
                     >
                       Q{p.index}
@@ -207,6 +208,7 @@ export default function ProgressSection({ progress }) {
                   </g>
                 ))}
               </svg>
+              </div>
             )}
 
             {tooltip && (

@@ -24,7 +24,7 @@ export default function SummarySection({ summaryData, onGenerate, onDownload }) 
       : [];
 
   return (
-    <section id="summary" className="section-dark relative z-10 px-5 py-24">
+    <section id="summary" className="section-dark relative z-10 px-4 py-16 sm:px-5 sm:py-24">
       <div className="mx-auto max-w-6xl">
         <motion.div
           className="mb-11 flex flex-wrap items-end justify-between gap-6"
@@ -34,10 +34,10 @@ export default function SummarySection({ summaryData, onGenerate, onDownload }) 
           transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
         >
           <div>
-            <span className="mb-2 block font-mono text-xs font-semibold uppercase tracking-[0.14em] text-saffron">
+            <span className="mb-2 block font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#60A5FA]">
               04 · Synthesis
             </span>
-            <h2 className="font-display text-4xl font-semibold tracking-tight text-ivory sm:text-5xl">
+            <h2 className="font-display text-4xl font-semibold text-white sm:text-5xl">
               Notes summary
             </h2>
           </div>
@@ -55,10 +55,10 @@ export default function SummarySection({ summaryData, onGenerate, onDownload }) 
             transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
             className="flex flex-col gap-5"
           >
-            <div className="rounded-3xl border border-ivory/15 bg-ivory/[0.06] p-6">
+            <div className="rounded-2xl border border-white/15 bg-white/[0.06] p-6">
               <div className="mb-4 flex items-center justify-between">
-                <span className="text-sm font-semibold text-ivory">Summary Length</span>
-                <span className="rounded-full bg-saffron/20 px-3 py-1 font-mono text-xs font-semibold text-saffron">
+                <span className="text-sm font-semibold text-white">Summary Length</span>
+                <span className="rounded-md bg-[#2563EB]/30 px-2.5 py-1 font-mono text-xs font-semibold text-[#93C5FD]">
                   {sentences} sentences
                 </span>
               </div>
@@ -97,28 +97,28 @@ export default function SummarySection({ summaryData, onGenerate, onDownload }) 
               </Button>
             </div>
 
-            <div className="grid grid-cols-3 gap-3 rounded-2xl border border-ivory/10 bg-ivory/[0.06] p-4">
+            <div className="grid grid-cols-3 gap-3 rounded-xl border border-white/10 bg-white/[0.06] p-4">
               <div>
-                <span className="block font-mono text-[10px] uppercase tracking-wider text-linen/60">
+                <span className="block font-mono text-[10px] uppercase tracking-wider text-[#94A3B8]">
                   Selected
                 </span>
-                <strong className="font-mono text-lg text-saffron">
+                <strong className="font-mono text-lg text-[#60A5FA]">
                   {summaryData?.sentence_count || "—"}
                 </strong>
               </div>
               <div>
-                <span className="block font-mono text-[10px] uppercase tracking-wider text-linen/60">
+                <span className="block font-mono text-[10px] uppercase tracking-wider text-[#94A3B8]">
                   Source
                 </span>
-                <strong className="font-mono text-lg text-saffron">
+                <strong className="font-mono text-lg text-[#60A5FA]">
                   {summaryData?.original_sentences || "—"}
                 </strong>
               </div>
               <div>
-                <span className="block font-mono text-[10px] uppercase tracking-wider text-linen/60">
+                <span className="block font-mono text-[10px] uppercase tracking-wider text-[#94A3B8]">
                   Density
                 </span>
-                <strong className="font-mono text-lg text-saffron">
+                <strong className="font-mono text-lg text-[#60A5FA]">
                   {summaryData?.compression_ratio
                     ? `${summaryData.compression_ratio}%`
                     : "—"}
@@ -132,18 +132,18 @@ export default function SummarySection({ summaryData, onGenerate, onDownload }) 
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-            className="overflow-hidden rounded-[2rem] bg-ivory text-cypress shadow-[0_30px_70px_rgba(0,0,0,0.34)]"
+            className="overflow-hidden rounded-2xl border border-white/15 bg-white text-[#0F172A] shadow-2xl"
           >
-            <div className="flex items-center gap-2 border-b border-border bg-secondary px-5 py-3.5">
-              <span className="h-2.5 w-2.5 rounded-full bg-terracotta" />
-              <span className="h-2.5 w-2.5 rounded-full bg-saffron" />
-              <span className="h-2.5 w-2.5 rounded-full bg-verdigris" />
+            <div className="flex items-center gap-2 border-b border-border bg-[#F8FAFC] px-5 py-3.5">
+              <span className="h-2.5 w-2.5 rounded-full bg-[#CBD5E1]" />
+              <span className="h-2.5 w-2.5 rounded-full bg-[#94A3B8]" />
+              <span className="h-2.5 w-2.5 rounded-full bg-[#2563EB]" />
               <span className="ml-2 font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-muted-foreground">
                 Revision Brief
               </span>
             </div>
 
-            <div className="min-h-[290px] p-7 text-[0.98rem] leading-relaxed">
+            <div className="min-h-[240px] p-5 text-[0.95rem] leading-relaxed sm:min-h-[290px] sm:p-7 sm:text-[0.98rem]">
               {highlights.length === 0 ? (
                 <p className="text-muted-foreground">
                   Choose how many sentences you'd like and click{" "}
@@ -159,7 +159,7 @@ export default function SummarySection({ summaryData, onGenerate, onDownload }) 
                     transition={{ delay: i * 0.05, duration: 0.35 }}
                     className="grid grid-cols-[28px_1fr] gap-3 border-b border-dashed border-border py-3 last:border-none"
                   >
-                    <span className="mt-0.5 inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#e2f1ee] font-mono text-xs font-semibold text-[#136359]">
+                    <span className="mt-0.5 inline-flex h-6 w-6 items-center justify-center rounded-md bg-[#EFF6FF] font-mono text-xs font-semibold text-[#1D4ED8]">
                       {i + 1}
                     </span>
                     <span>{line}</span>

@@ -37,7 +37,7 @@ export default function ChatSection({ history, onAsk, onClear }) {
   };
 
   return (
-    <section id="chat" className="relative z-10 px-5 py-24">
+    <section id="chat" className="relative z-10 px-4 py-16 sm:px-5 sm:py-24">
       <div className="mx-auto max-w-6xl">
         <motion.div
           className="mb-11 flex flex-wrap items-end justify-between gap-6"
@@ -50,7 +50,7 @@ export default function ChatSection({ history, onAsk, onClear }) {
             <span className="mb-2 block font-mono text-xs font-semibold uppercase tracking-[0.14em] text-terracotta">
               03 · Retrieval Q&amp;A
             </span>
-            <h2 className="font-display text-4xl font-semibold tracking-tight text-cypress sm:text-5xl">
+            <h2 className="font-display text-4xl font-semibold text-cypress sm:text-5xl">
               Study chat
             </h2>
           </div>
@@ -77,7 +77,7 @@ export default function ChatSection({ history, onAsk, onClear }) {
                     key={ex.label}
                     type="button"
                     onClick={() => setQuestion(ex.q)}
-                    className="rounded-full border border-verdigris/25 bg-[#e2f1ee] px-3 py-1 text-xs font-semibold text-[#136359] transition-all hover:-translate-y-0.5 hover:bg-verdigris hover:text-ivory"
+                    className="rounded-md border border-[#BFDBFE] bg-[#EFF6FF] px-3 py-1 text-xs font-semibold text-[#1D4ED8] transition-colors hover:bg-[#2563EB] hover:text-white"
                   >
                     {ex.label}
                   </button>
@@ -116,10 +116,10 @@ export default function ChatSection({ history, onAsk, onClear }) {
                     transition={{ duration: 0.35 }}
                     className="flex flex-col gap-2.5"
                   >
-                    <div className="max-w-[78%] self-end rounded-2xl rounded-br-sm bg-cypress px-5 py-3 text-sm text-ivory shadow-sm">
+                    <div className="max-w-[92%] self-end rounded-2xl rounded-br-sm bg-cypress px-4 py-2.5 text-sm text-ivory shadow-sm sm:max-w-[78%] sm:px-5 sm:py-3">
                       {item.question}
                     </div>
-                    <div className="max-w-[88%] self-start rounded-2xl rounded-bl-sm border border-border bg-background p-4 text-sm">
+                    <div className="max-w-[96%] self-start rounded-2xl rounded-bl-sm border border-border bg-background p-3.5 text-sm sm:max-w-[88%] sm:p-4">
                       <span className="mb-2 block font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
                         From your notes
                       </span>
@@ -151,7 +151,7 @@ export default function ChatSection({ history, onAsk, onClear }) {
 
             <form
               onSubmit={handleSubmit}
-              className="flex flex-col gap-3 border-t border-border bg-card px-6 py-4 sm:flex-row"
+              className="flex flex-col gap-2.5 border-t border-border bg-card px-4 py-3.5 sm:flex-row sm:gap-3 sm:px-6 sm:py-4"
             >
               <Input
                 value={question}

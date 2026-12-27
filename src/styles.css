@@ -4,26 +4,26 @@
 
 @layer base {
   :root {
-    --background: 42 35% 94%;         /* #F5F1E8 Alabaster Linen */
-    --foreground: 171 38% 10%;        /* #102421 Deep Cypress Ink */
-    --card: 43 100% 99%;              /* #FFFDF8 Crisp Ivory */
-    --card-foreground: 171 38% 10%;
-    --popover: 43 100% 99%;
-    --popover-foreground: 171 38% 10%;
-    --primary: 14 68% 54%;            /* #D95D39 Burnt Terracotta */
-    --primary-foreground: 43 100% 99%;
-    --secondary: 39 28% 89%;          /* #ECE5D8 Warm Sand */
-    --secondary-foreground: 171 38% 10%;
-    --muted: 39 24% 90%;
-    --muted-foreground: 162 9% 36%;   /* #556661 Moss Slate */
-    --accent: 172 66% 30%;            /* #1A7F72 Verdigris Teal */
-    --accent-foreground: 43 100% 99%;
-    --destructive: 5 65% 44%;
-    --destructive-foreground: 43 100% 99%;
-    --border: 39 25% 81%;             /* #DCD3C2 */
-    --input: 39 25% 78%;
-    --ring: 172 66% 30%;
-    --radius: 1rem;
+    --background: 210 40% 98%;        /* #F8FAFC Crisp Slate White */
+    --foreground: 222 47% 11%;        /* #0F172A Midnight Slate */
+    --card: 0 0% 100%;                /* #FFFFFF Pure White */
+    --card-foreground: 222 47% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+    --primary: 221 83% 53%;           /* #2563EB Royal Sapphire */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 210 40% 96%;         /* #F1F5F9 Soft Slate */
+    --secondary-foreground: 222 47% 11%;
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 19% 35%;  /* #475569 Crisp Slate Gray */
+    --accent: 161 94% 30%;            /* #059669 Emerald */
+    --accent-foreground: 0 0% 100%;
+    --destructive: 347 77% 50%;       /* #E11D48 Rose */
+    --destructive-foreground: 0 0% 100%;
+    --border: 214 32% 91%;            /* #E2E8F0 Clean Hairline */
+    --input: 214 32% 86%;
+    --ring: 221 83% 53%;
+    --radius: 0.875rem;
   }
 
   * {
@@ -32,25 +32,20 @@
 
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 84px;
+    scroll-padding-top: 76px;
+    -webkit-text-size-adjust: 100%;
+    overflow-x: clip;
   }
 
   body {
-    @apply bg-background text-foreground font-sans antialiased;
+    @apply bg-background text-foreground font-sans;
     overflow-x: clip;
   }
-}
 
-/* Subtle paper grain */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 999;
-  opacity: 0.025;
-  background-image: radial-gradient(#102421 0.7px, transparent 0.7px);
-  background-size: 6px 6px;
+  h1, h2, h3, h4 {
+    @apply font-display;
+    letter-spacing: -0.01em;
+  }
 }
 
 .confetti-canvas {
@@ -62,80 +57,48 @@ body::before {
   z-index: 200;
 }
 
-/* Ambient orbs */
 .ambient-layer {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  overflow: hidden;
-}
-.ambient-orb {
-  position: absolute;
-  border-radius: 9999px;
-  filter: blur(95px);
-  opacity: 0.18;
-}
-.orb-terracotta {
-  width: 440px;
-  height: 440px;
-  background: #d95d39;
-  top: 40vh;
-  right: -150px;
-}
-.orb-verdigris {
-  width: 380px;
-  height: 380px;
-  background: #1a7f72;
-  top: 70vh;
-  left: -120px;
-}
-.orb-saffron {
-  width: 300px;
-  height: 300px;
-  background: #e3a024;
-  bottom: 10vh;
-  right: 12vw;
-  opacity: 0.12;
+  display: none;
 }
 
-/* Editorial Hero */
+/* Executive architectural dark hero with crisp vector grid */
 .hero-section {
   position: relative;
   z-index: 1;
-  background:
-    radial-gradient(ellipse 65% 60% at 82% 28%, rgba(217, 93, 57, 0.28), transparent 60%),
-    radial-gradient(ellipse 55% 55% at 15% 82%, rgba(26, 127, 114, 0.34), transparent 60%),
-    linear-gradient(155deg, #0d1d1a 0%, #102421 48%, #16312c 100%);
-  color: #f5f1e8;
+  background-color: #0f172a;
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+    radial-gradient(ellipse 70% 55% at 78% 20%, rgba(37, 99, 235, 0.34), transparent 65%),
+    radial-gradient(ellipse 50% 45% at 12% 85%, rgba(5, 150, 105, 0.18), transparent 65%);
+  background-size: 48px 48px, 48px 48px, 100% 100%, 100% 100%;
+  color: #f8fafc;
   overflow: hidden;
 }
 
 .section-dark {
-  background:
-    radial-gradient(ellipse 60% 50% at 88% 18%, rgba(227, 160, 36, 0.16), transparent 60%),
-    radial-gradient(ellipse 50% 50% at 10% 85%, rgba(26, 127, 114, 0.28), transparent 60%),
-    #102421;
-  color: #f5f1e8;
+  background-color: #0f172a;
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+    radial-gradient(ellipse 60% 50% at 88% 15%, rgba(37, 99, 235, 0.24), transparent 60%);
+  background-size: 48px 48px, 48px 48px, 100% 100%;
+  color: #f8fafc;
 }
 
-.hero-title em {
-  font-style: italic;
-  font-weight: 500;
-  background: linear-gradient(120deg, #f3b544, #e57a55);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+.hero-accent-word {
+  color: #60a5fa;
+  font-style: normal;
 }
 
-/* Hero wheel animation */
+/* Smooth scroll indicator wheel */
 .scroll-wheel {
-  animation: scrollWheel 1.8s ease-in-out infinite;
+  animation: scrollWheel 1.9s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
 @keyframes scrollWheel {
-  0% { opacity: 1; top: 6px; }
-  80% { opacity: 0; top: 18px; }
-  100% { opacity: 0; top: 6px; }
+  0% { opacity: 1; transform: translate(-50%, 0); }
+  75% { opacity: 0; transform: translate(-50%, 12px); }
+  100% { opacity: 0; transform: translate(-50%, 0); }
 }
 
 /* Online pulsing dot */
@@ -144,16 +107,16 @@ body::before {
 }
 @keyframes pulseDot {
   0%, 100% { transform: scale(1); opacity: 1; }
-  50% { transform: scale(1.25); opacity: 0.72; }
+  50% { transform: scale(1.22); opacity: 0.72; }
 }
 
-/* Upload indeterminate progress */
+/* Upload indeterminate bar */
 .upload-indeterminate::after {
   content: "";
   position: absolute;
   inset: 0;
   width: 45%;
-  background: linear-gradient(90deg, #d95d39, #e3a024);
+  background: linear-gradient(90deg, #2563eb, #0ea5e9);
   border-radius: 9999px;
   animation: indeterminate 1.1s ease-in-out infinite;
 }
@@ -169,8 +132,13 @@ body::before {
 .flashcard-3d {
   position: relative;
   width: 100%;
-  min-height: 310px;
+  min-height: 280px;
   transform-style: preserve-3d;
+}
+@media (min-width: 640px) {
+  .flashcard-3d {
+    min-height: 310px;
+  }
 }
 .flash-face {
   position: absolute;
@@ -184,15 +152,30 @@ body::before {
 
 /* Chart dots */
 .chart-dot {
-  fill: #fffdf8;
-  stroke: #d95d39;
+  fill: #ffffff;
+  stroke: #2563eb;
   stroke-width: 3;
   cursor: pointer;
-  transition: r 0.2s ease, fill 0.2s ease;
+  transition: r 0.18s ease, fill 0.18s ease;
 }
 .chart-dot:hover {
   r: 8;
-  fill: #e3a024;
+  fill: #2563eb;
+}
+
+/* Crisp SaaS card elevation */
+.crisp-lift {
+  transition: box-shadow 0.22s ease, border-color 0.22s ease, background-color 0.22s ease;
+}
+.crisp-lift:hover {
+  border-color: #cbd5e1;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
+}
+
+@media (max-width: 640px) {
+  .touch-scroll {
+    -webkit-overflow-scrolling: touch;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

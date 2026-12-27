@@ -11,7 +11,7 @@ export default function ConfettiCanvas({ burstKey }) {
     canvas.width = window.innerWidth;
     canvas.height = window.innerHeight;
 
-    const colors = ["#D95D39", "#E3A024", "#1A7F72", "#102421", "#F5B841"];
+    const colors = ["#2563EB", "#38BDF8", "#059669", "#D97706", "#0F172A"];
     const pieces = Array.from({ length: 110 }, () => ({
       x: canvas.width / 2 + (Math.random() - 0.5) * 260,
       y: canvas.height * 0.42,

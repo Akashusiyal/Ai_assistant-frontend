@@ -33,11 +33,11 @@ export default function DocumentsSection({
   return (
     <section
       id="documents"
-      className="relative z-10 border-y border-border bg-secondary/75 px-5 py-24"
+      className="relative z-10 border-y border-border bg-secondary/75 px-4 py-16 sm:px-5 sm:py-24"
     >
       <div className="mx-auto max-w-6xl">
         <motion.div
-          className="mb-11 flex flex-wrap items-end justify-between gap-6"
+          className="mb-8 flex flex-wrap items-end justify-between gap-4 sm:mb-11 sm:gap-6"
           initial={{ opacity: 0, y: 26 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.25 }}
@@ -47,7 +47,7 @@ export default function DocumentsSection({
             <span className="mb-2 block font-mono text-xs font-semibold uppercase tracking-[0.14em] text-terracotta">
               02 · Library
             </span>
-            <h2 className="font-display text-4xl font-semibold tracking-tight text-cypress sm:text-5xl">
+            <h2 className="font-display text-4xl font-semibold text-cypress sm:text-5xl">
               My documents
             </h2>
           </div>
@@ -77,10 +77,10 @@ export default function DocumentsSection({
               setDragOver(false);
             }}
             onDrop={handleDrop}
-            className={`flex cursor-pointer flex-col items-center justify-center gap-3 rounded-[2rem] border-2 border-dashed p-10 text-center transition-all duration-300 ${
+            className={`flex cursor-pointer flex-col items-center justify-center gap-3 rounded-2xl border-2 border-dashed p-6 text-center transition-all duration-200 sm:p-10 ${
               dragOver
-                ? "scale-[1.01] border-terracotta bg-[#fbe9e3]"
-                : "border-border bg-card hover:-translate-y-1 hover:border-terracotta hover:bg-[#fbe9e3]/50"
+                ? "border-[#2563EB] bg-[#EFF6FF]"
+                : "border-[#CBD5E1] bg-white hover:border-[#2563EB] hover:bg-[#EFF6FF]/40"
             }`}
           >
             <input
@@ -102,20 +102,20 @@ export default function DocumentsSection({
                 width="40"
                 height="48"
                 rx="8"
-                fill="#FCEAE4"
-                stroke="#D95D39"
+                fill="#EFF6FF"
+                stroke="#2563EB"
                 strokeWidth="2"
               />
               <path
                 d="M22 26h20M22 34h14M22 42h10"
-                stroke="#D95D39"
+                stroke="#2563EB"
                 strokeWidth="2.2"
                 strokeLinecap="round"
               />
-              <circle cx="46" cy="46" r="11" fill="#102421" />
+              <circle cx="46" cy="46" r="11" fill="#0F172A" />
               <path
                 d="M46 51V41m0 0-4 4m4-4 4 4"
-                stroke="#FFFDF8"
+                stroke="#FFFFFF"
                 strokeWidth="2"
                 strokeLinecap="round"
                 strokeLinejoin="round"
@@ -154,8 +154,8 @@ export default function DocumentsSection({
 
             {uploading && (
               <div className="mt-4 w-full max-w-xs">
-                <div className="upload-indeterminate relative mb-1.5 h-1.5 overflow-hidden rounded-full bg-[#fbe9e3]" />
-                <span className="font-mono text-xs text-[#b94726]">
+                <div className="upload-indeterminate relative mb-1.5 h-1.5 overflow-hidden rounded-full bg-[#EFF6FF]" />
+                <span className="font-mono text-xs text-[#2563EB]">
                   Extracting text &amp; indexing keywords…
                 </span>
               </div>

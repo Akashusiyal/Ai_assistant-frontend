@@ -13,7 +13,7 @@ function AnimatedNumber({ value = 0, suffix = "" }) {
     const end = Number(value) || 0;
     const isFloat = !Number.isInteger(end);
     const startTime = performance.now();
-    const duration = 680;
+    const duration = 620;
     let raf;
 
     const tick = (now) => {
@@ -33,18 +33,6 @@ function AnimatedNumber({ value = 0, suffix = "" }) {
       {suffix}
     </>
   );
-}
-
-function tiltMove(e) {
-  const el = e.currentTarget;
-  const r = el.getBoundingClientRect();
-  const x = (e.clientX - r.left) / r.width - 0.5;
-  const y = (e.clientY - r.top) / r.height - 0.5;
-  el.style.transform = `perspective(900px) rotateX(${(-y * 5.5).toFixed(2)}deg) rotateY(${(x * 5.5).toFixed(2)}deg) translateY(-3px)`;
-}
-
-function tiltLeave(e) {
-  e.currentTarget.style.transform = "";
 }
 
 const WORKSPACES = [
@@ -108,20 +96,20 @@ export default function OverviewSection({ overview }) {
   ];
 
   return (
-    <section id="overview" className="relative z-10 px-5 py-24">
+    <section id="overview" className="relative z-10 px-4 py-16 sm:px-5 sm:py-24">
       <div className="mx-auto max-w-6xl">
         <motion.div
-          className="mb-11 flex flex-wrap items-end justify-between gap-6"
-          initial={{ opacity: 0, y: 26 }}
+          className="mb-8 flex flex-wrap items-end justify-between gap-4 sm:mb-11 sm:gap-6"
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
         >
           <div>
-            <span className="mb-2 block font-mono text-xs font-semibold uppercase tracking-[0.14em] text-terracotta">
+            <span className="mb-1.5 block font-mono text-xs font-semibold uppercase tracking-[0.14em] text-terracotta">
               01 · Dashboard
             </span>
-            <h2 className="font-display text-4xl font-semibold tracking-tight text-cypress sm:text-5xl">
+            <h2 className="font-display text-3xl font-bold text-cypress sm:text-5xl">
               Your learning pulse
             </h2>
           </div>
@@ -130,31 +118,26 @@ export default function OverviewSection({ overview }) {
           </p>
         </motion.div>
 
-        {/* Bento KPI Grid */}
-        <div className="mb-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mb-5 grid grid-cols-1 gap-4 sm:mb-6 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
           {kpis.map((card, i) => {
             const Icon = card.icon;
             return (
               <motion.div
                 key={card.label}
-                initial={{ opacity: 0, y: 28 }}
+                initial={{ opacity: 0, y: 22 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.6, delay: i * 0.08, ease: [0.16, 1, 0.3, 1] }}
+                transition={{ duration: 0.5, delay: i * 0.06, ease: [0.22, 1, 0.36, 1] }}
               >
-                <Card
-                  className="relative h-full overflow-hidden p-6 transition-shadow hover:shadow-xl"
-                  onMouseMove={tiltMove}
-                  onMouseLeave={tiltLeave}
-                >
+                <Card className="crisp-lift relative h-full overflow-hidden p-5 hover:border-border hover:shadow-lg sm:p-6">
                   <span className={`absolute inset-x-0 top-0 h-1 ${card.bar}`} />
-                  <span className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-background text-cypress">
+              <span className="mb-3.5 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#EFF6FF] text-[#2563EB] sm:mb-4 sm:h-11 sm:w-11">
                     <Icon className="h-5 w-5" />
                   </span>
                   <span className="block text-sm font-semibold text-muted-foreground">
                     {card.label}
                   </span>
-                  <strong className="my-1.5 block font-display text-4xl font-bold text-cypress">
+                  <strong className="my-1 block font-display text-3xl font-bold text-cypress sm:my-1.5 sm:text-4xl">
                     <AnimatedNumber value={card.value} suffix={card.suffix} />
                   </strong>
                   <span
@@ -169,25 +152,24 @@ export default function OverviewSection({ overview }) {
           })}
         </div>
 
-        {/* Bento Focus Bar + Quick Workspace Launchers */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.6 }}
-          className="mb-6"
+          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+          className="mb-5 sm:mb-6"
         >
-          <Card className="flex flex-col justify-between gap-4 bg-cypress p-6 text-ivory sm:flex-row sm:items-center">
-            <div className="space-y-1">
-              <div className="flex items-center gap-2">
-                <Badge variant="saffron" className="border-none bg-saffron text-cypress">
+          <Card className="flex flex-col justify-between gap-4 bg-cypress p-5 text-ivory sm:flex-row sm:items-center sm:p-6">
+            <div className="space-y-1.5">
+              <div className="flex flex-wrap items-center gap-2">
+                <Badge className="bg-[#2563EB] text-white">
                   Planner Completion
                 </Badge>
-                <span className="font-mono text-xs text-linen/70">
+                <span className="font-mono text-xs text-[#CBD5E1]">
                   {completedTasks} / {totalTasks} tasks done
                 </span>
               </div>
-              <p className="font-display text-xl text-ivory">
+              <p className="font-display text-lg font-semibold text-white sm:text-xl">
                 {totalTasks === 0
                   ? "Add a study goal in the Planner to track daily momentum."
                   : completionPct === 100
@@ -195,36 +177,36 @@ export default function OverviewSection({ overview }) {
                     : `You're ${completionPct}% through your current study plan.`}
               </p>
             </div>
-            <div className="flex min-w-[200px] items-center gap-3">
-              <Progress value={completionPct} className="bg-ivory/15" />
-              <span className="font-mono text-sm font-semibold text-saffron">
+            <div className="flex w-full items-center gap-3 sm:w-auto sm:min-w-[200px]">
+              <Progress value={completionPct} className="bg-white/15" />
+              <span className="font-mono text-sm font-semibold text-[#60A5FA]">
                 {completionPct}%
               </span>
             </div>
           </Card>
         </motion.div>
 
-        <div className="grid gap-5 md:grid-cols-3">
+        <div className="grid gap-4 sm:gap-5 md:grid-cols-3">
           {WORKSPACES.map((ws, i) => (
             <motion.a
               key={ws.key}
               href={ws.href}
-              initial={{ opacity: 0, y: 26 }}
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.6, delay: i * 0.09, ease: [0.16, 1, 0.3, 1] }}
-              onMouseMove={tiltMove}
-              onMouseLeave={tiltLeave}
-              className="group block rounded-3xl border border-border bg-card p-6 transition-all duration-300 hover:border-cypress hover:bg-cypress hover:text-ivory hover:shadow-2xl"
+              transition={{ duration: 0.5, delay: i * 0.07, ease: [0.22, 1, 0.36, 1] }}
+              className="crisp-lift group block rounded-2xl border border-border bg-white p-5 hover:border-[#2563EB] hover:bg-[#0F172A] hover:text-white hover:shadow-xl sm:p-6"
             >
-              <div className="mb-5 flex items-center justify-between">
-                <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#fbe9e3] font-mono text-xs font-semibold text-[#b94726] transition-colors group-hover:bg-saffron group-hover:text-cypress">
+              <div className="mb-4 flex items-center justify-between sm:mb-5">
+                <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#EFF6FF] font-mono text-xs font-semibold text-[#2563EB] transition-colors group-hover:bg-[#2563EB] group-hover:text-white">
                   {ws.key}
                 </span>
                 <ArrowUpRight className="h-5 w-5 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
               </div>
-              <h3 className="mb-2 font-display text-2xl font-semibold">{ws.title}</h3>
-              <p className="text-sm text-muted-foreground transition-colors group-hover:text-linen/80">
+              <h3 className="mb-1.5 font-display text-xl font-bold sm:mb-2 sm:text-2xl">
+                {ws.title}
+              </h3>
+              <p className="text-sm leading-relaxed text-muted-foreground transition-colors group-hover:text-linen/85">
                 {ws.desc}
               </p>
             </motion.a>

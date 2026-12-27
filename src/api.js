@@ -1,26 +1,20 @@
 // Resolves the backend API base URL cleanly across:
-// 1. VITE_API_BASE env var (for separate GitHub/Vercel/Netlify deploys)
+// 1. VITE_API_BASE env var (for custom deploys)
 // 2. Explicit ?api=... query param or localStorage override
-// 3. Vite dev server (:5173) — uses Vite proxy ("") so requests go to /api/*
-// 4. Backend-served production build (:8000) — same origin ("")
-// 5. Fallback — http://127.0.0.1:8000
+// 3. Default deployed Render backend URL
+
+const RENDER_BACKEND_URL = "https://assistant-backend-u5av.onrender.com";
 
 const params = new URLSearchParams(window.location.search);
-const sameOriginPorts = new Set(["8000", "5173"]);
-const defaultBase =
-  window.location.protocol.startsWith("http") &&
-  sameOriginPorts.has(window.location.port)
-    ? ""
-    : "http://127.0.0.1:8000";
 
 export const API_BASE = (
   import.meta.env.VITE_API_BASE ||
   params.get("api") ||
   localStorage.getItem("studysphere_api") ||
-  defaultBase
+  RENDER_BACKEND_URL
 ).replace(/\/+$/, "");
 
-export const DISPLAY_API_URL = API_BASE || "http://127.0.0.1:8000";
+export const DISPLAY_API_URL = API_BASE;
 
 export async function apiRequest(path, options = {}) {
   const response = await fetch(`${API_BASE}${path}`, options);

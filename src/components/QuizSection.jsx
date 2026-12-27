@@ -52,7 +52,7 @@ export default function QuizSection({
   };
 
   return (
-    <section id="quiz" className="relative z-10 px-5 py-24">
+    <section id="quiz" className="relative z-10 px-4 py-16 sm:px-5 sm:py-24">
       <div className="mx-auto max-w-6xl">
         <motion.div
           className="mb-11 flex flex-wrap items-end justify-between gap-6"
@@ -65,7 +65,7 @@ export default function QuizSection({
             <span className="mb-2 block font-mono text-xs font-semibold uppercase tracking-[0.14em] text-terracotta">
               05 · Assessment
             </span>
-            <h2 className="font-display text-4xl font-semibold tracking-tight text-cypress sm:text-5xl">
+            <h2 className="font-display text-4xl font-semibold text-cypress sm:text-5xl">
               Quiz center
             </h2>
           </div>
@@ -81,7 +81,7 @@ export default function QuizSection({
           viewport={{ once: true, amount: 0.12 }}
           transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
         >
-          <Card className="p-6 sm:p-8">
+          <Card className="p-4 sm:p-8">
             <div className="mb-6 flex flex-wrap items-center justify-between gap-4 border-b border-border pb-5">
               <div className="flex items-center gap-3">
                 <span className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
@@ -153,10 +153,10 @@ export default function QuizSection({
                         return (
                           <label
                             key={opt}
-                            className={`flex cursor-pointer items-center gap-2.5 rounded-xl border-[1.5px] px-4 py-3 text-sm font-medium transition-all ${
+                            className={`flex cursor-pointer items-center gap-2.5 rounded-lg border-[1.5px] px-4 py-3 text-sm font-medium transition-all ${
                               selected
-                                ? "border-verdigris bg-[#e2f1ee] font-semibold text-[#136359]"
-                                : "border-border bg-card hover:border-cypress"
+                                ? "border-[#2563EB] bg-[#EFF6FF] font-semibold text-[#1D4ED8]"
+                                : "border-border bg-white hover:border-[#94A3B8]"
                             }`}
                           >
                             <input
@@ -167,7 +167,7 @@ export default function QuizSection({
                               onChange={() =>
                                 setAnswers((prev) => ({ ...prev, [i]: opt }))
                               }
-                              className="accent-[#1A7F72]"
+                              className="accent-[#2563EB]"
                             />
                             <span>{opt}</span>
                           </label>
@@ -189,12 +189,12 @@ export default function QuizSection({
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4 }}
               >
-                <div className="mb-5 flex flex-wrap items-center justify-between gap-4 rounded-3xl bg-gradient-to-br from-cypress to-[#19413b] p-7 text-ivory">
+                <div className="mb-5 flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-[#0F172A] p-7 text-white">
                   <div>
-                    <span className="font-mono text-[10px] uppercase tracking-widest text-linen/70">
+                    <span className="font-mono text-[10px] uppercase tracking-widest text-[#94A3B8]">
                       Quiz Recorded in SQLite
                     </span>
-                    <div className="mt-1 font-display text-5xl font-bold text-saffron">
+                    <div className="mt-1 font-display text-4xl font-bold text-[#60A5FA] sm:text-5xl">
                       {quizResult.score} / {quizResult.total}
                     </div>
                     <p className="mt-1.5 text-sm text-linen/85">
@@ -214,17 +214,17 @@ export default function QuizSection({
                   {quizResult.results.map((r, i) => (
                     <div
                       key={i}
-                      className={`rounded-2xl border p-4 text-sm ${
+                      className={`rounded-xl border p-4 text-sm ${
                         r.is_correct
-                          ? "border-l-4 border-border border-l-verdigris bg-[#e2f1ee]"
-                          : "border-l-4 border-border border-l-[#b83227] bg-[#fbe5e3]"
+                          ? "border-l-4 border-border border-l-[#059669] bg-[#ECFDF5]"
+                          : "border-l-4 border-border border-l-[#E11D48] bg-[#FFF1F2]"
                       }`}
                     >
-                      <p className="flex items-center gap-1.5 font-medium text-cypress">
+                      <p className="flex items-center gap-1.5 font-medium text-[#0F172A]">
                         {r.is_correct ? (
-                          <CheckCircle2 className="h-4 w-4 shrink-0 text-verdigris" />
+                          <CheckCircle2 className="h-4 w-4 shrink-0 text-[#059669]" />
                         ) : (
-                          <XCircle className="h-4 w-4 shrink-0 text-[#b83227]" />
+                          <XCircle className="h-4 w-4 shrink-0 text-[#E11D48]" />
                         )}
                         <strong>Question {i + 1}:</strong> {r.question}
                       </p>

@@ -2,16 +2,16 @@ import { cva } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const badgeVariants = cva(
-  "inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-[0.06em] transition-colors",
+  "inline-flex items-center gap-1.5 rounded-md px-2.5 py-0.5 font-mono text-[11px] font-medium uppercase tracking-[0.04em] transition-colors",
   {
     variants: {
       variant: {
-        default: "bg-cypress text-ivory",
-        verdigris: "bg-[#e2f1ee] text-[#136359] border border-[#1a7f72]/20",
-        saffron: "bg-[#fbf2de] text-[#9b6709] border border-[#e3a024]/30",
-        terracotta: "bg-[#fbe9e3] text-[#b94726] border border-[#d95d39]/25",
-        outline: "border border-border bg-card text-muted-foreground",
-        dark: "bg-secondary text-cypress",
+        default: "bg-[#0F172A] text-white",
+        verdigris: "bg-[#ECFDF5] text-[#047857] border border-[#A7F3D0]",
+        saffron: "bg-[#FFFBEB] text-[#B45309] border border-[#FDE68A]",
+        terracotta: "bg-[#EFF6FF] text-[#1D4ED8] border border-[#BFDBFE]",
+        outline: "border border-border bg-white text-[#475569]",
+        dark: "bg-[#F1F5F9] text-[#0F172A] border border-[#E2E8F0]",
       },
     },
     defaultVariants: {

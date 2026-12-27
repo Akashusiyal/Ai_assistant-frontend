@@ -35,7 +35,7 @@ export default function PlannerSection({ tasks, onAdd, onToggle, onDelete }) {
   };
 
   return (
-    <section id="planner" className="relative z-10 px-5 py-24">
+    <section id="planner" className="relative z-10 px-4 py-16 sm:px-5 sm:py-24">
       <div className="mx-auto max-w-6xl">
         <motion.div
           className="mb-11 flex flex-wrap items-end justify-between gap-6"
@@ -48,7 +48,7 @@ export default function PlannerSection({ tasks, onAdd, onToggle, onDelete }) {
             <span className="mb-2 block font-mono text-xs font-semibold uppercase tracking-[0.14em] text-terracotta">
               07 · Rhythm
             </span>
-            <h2 className="font-display text-4xl font-semibold tracking-tight text-cypress sm:text-5xl">
+            <h2 className="font-display text-4xl font-semibold text-cypress sm:text-5xl">
               Study planner
             </h2>
           </div>
@@ -153,7 +153,7 @@ export default function PlannerSection({ tasks, onAdd, onToggle, onDelete }) {
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, x: 24 }}
                         transition={{ duration: 0.25 }}
-                        className={`flex items-center justify-between gap-3 rounded-2xl border border-border bg-background/70 px-4 py-3.5 ${
+                        className={`flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border bg-background/70 px-3.5 py-3 sm:flex-nowrap sm:px-4 sm:py-3.5 ${
                           t.completed ? "opacity-70" : ""
                         }`}
                       >
@@ -192,7 +192,7 @@ export default function PlannerSection({ tasks, onAdd, onToggle, onDelete }) {
                             type="button"
                             onClick={() => onDelete(t.id)}
                             aria-label="Delete task"
-                            className="inline-flex h-7 w-7 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-[#fbe5e3] hover:text-[#b83227]"
+                            className="inline-flex h-7 w-7 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-[#FFF1F2] hover:text-[#E11D48]"
                           >
                             <X className="h-4 w-4" />
                           </button>

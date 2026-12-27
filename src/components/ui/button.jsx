@@ -4,30 +4,30 @@ import { cva } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-45 active:scale-[0.98]",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-semibold transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-45 active:scale-[0.98]",
   {
     variants: {
       variant: {
         default:
-          "bg-terracotta text-ivory shadow-[0_8px_22px_rgba(217,93,57,0.28)] hover:bg-[#b94726] hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(217,93,57,0.36)]",
+          "bg-[#2563EB] text-white shadow-sm hover:bg-[#1D4ED8]",
         verdigris:
-          "bg-verdigris text-ivory shadow-[0_6px_18px_rgba(26,127,114,0.25)] hover:bg-[#136359] hover:-translate-y-0.5",
+          "bg-[#059669] text-white shadow-sm hover:bg-[#047857]",
         saffron:
-          "bg-saffron text-cypress shadow-[0_8px_22px_rgba(227,160,36,0.3)] hover:bg-[#f0ae32] hover:-translate-y-0.5",
+          "bg-white text-[#0F172A] shadow-sm hover:bg-[#F1F5F9]",
         cypress:
-          "bg-cypress text-ivory shadow-sm hover:bg-[#1a3833] hover:-translate-y-0.5",
+          "bg-[#0F172A] text-white shadow-sm hover:bg-[#1E293B]",
         outline:
-          "border border-border bg-card text-foreground hover:border-cypress hover:bg-secondary/60 hover:-translate-y-0.5",
-        ghost: "text-foreground hover:bg-secondary/70",
+          "border border-border bg-white text-[#0F172A] shadow-[0_1px_2px_rgba(15,23,42,0.04)] hover:bg-[#F8FAFC] hover:border-[#CBD5E1]",
+        ghost: "text-foreground hover:bg-secondary",
         "ghost-light":
-          "border border-ivory/25 bg-ivory/10 text-linen hover:bg-ivory/20 hover:border-ivory/50 hover:-translate-y-0.5",
+          "border border-white/20 bg-white/10 text-white hover:bg-white/15 hover:border-white/35",
         destructive:
-          "border border-[#b83227]/20 bg-[#fbe5e3] text-[#b83227] hover:bg-[#b83227] hover:text-white",
+          "border border-[#FECDD3] bg-[#FFF1F2] text-[#E11D48] hover:bg-[#E11D48] hover:text-white",
       },
       size: {
-        default: "h-10 px-5 py-2",
-        sm: "h-8 px-3.5 text-xs",
-        lg: "h-12 px-7 text-[0.96rem]",
+        default: "h-10 px-4 py-2",
+        sm: "h-8 px-3 text-xs",
+        lg: "h-11 px-6 text-sm",
         icon: "h-9 w-9",
       },
     },

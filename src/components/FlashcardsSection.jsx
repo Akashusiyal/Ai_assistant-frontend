@@ -62,7 +62,7 @@ export default function FlashcardsSection({ cards, onGenerate }) {
   return (
     <section
       id="flashcards"
-      className="relative z-10 border-y border-border bg-secondary/75 px-5 py-24"
+      className="relative z-10 border-y border-border bg-secondary/75 px-4 py-16 sm:px-5 sm:py-24"
     >
       <div className="mx-auto max-w-4xl">
         <motion.div
@@ -76,7 +76,7 @@ export default function FlashcardsSection({ cards, onGenerate }) {
             <span className="mb-2 block font-mono text-xs font-semibold uppercase tracking-[0.14em] text-terracotta">
               06 · Active Recall
             </span>
-            <h2 className="font-display text-4xl font-semibold tracking-tight text-cypress sm:text-5xl">
+            <h2 className="font-display text-4xl font-semibold text-cypress sm:text-5xl">
               3D flashcards
             </h2>
           </div>
@@ -95,7 +95,7 @@ export default function FlashcardsSection({ cards, onGenerate }) {
           viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
         >
-          <div className="mb-5 flex items-center gap-4">
+          <div className="mb-5 flex flex-wrap items-center gap-3 sm:gap-4">
             <Badge variant="dark">
               {hasCards ? `Card ${index + 1} / ${cards.length}` : "Deck empty"}
             </Badge>
@@ -118,35 +118,35 @@ export default function FlashcardsSection({ cards, onGenerate }) {
               animate={{ rotateY: flipped ? 180 : 0 }}
               transition={{ type: "spring", stiffness: 220, damping: 24 }}
             >
-              <div className="flash-face flex flex-col items-center justify-between rounded-[2rem] border-2 border-border bg-card p-8 text-center text-cypress shadow-[0_24px_60px_rgba(16,36,33,0.12)] sm:p-10">
-                <Badge variant="saffron">
+              <div className="flash-face flex flex-col items-center justify-between rounded-2xl border border-border bg-white p-6 text-center text-[#0F172A] shadow-lg sm:p-10">
+                <Badge variant="terracotta">
                   {current ? `Clue: ${current.clue}` : "Prompt"}
                 </Badge>
-                <p className="max-w-xl font-display text-xl leading-relaxed sm:text-2xl">
+                <p className="max-w-xl text-base font-medium leading-relaxed sm:text-xl">
                   {current
                     ? current.front
                     : "Click Create Deck to transform your PDF into interactive recall cards."}
                 </p>
-                <span className="font-mono text-xs text-muted-foreground">
+                <span className="font-mono text-[11px] text-muted-foreground sm:text-xs">
                   Tap card to reveal answer ↻
                 </span>
               </div>
 
-              <div className="flash-face flash-back flex flex-col items-center justify-between rounded-[2rem] border-2 border-verdigris/45 bg-gradient-to-br from-cypress to-[#19443e] p-8 text-center text-ivory shadow-[0_24px_60px_rgba(16,36,33,0.28)] sm:p-10">
-                <Badge className="bg-verdigris text-ivory">Answer from your notes</Badge>
-                <p className="max-w-xl font-display text-xl leading-relaxed sm:text-2xl">
+              <div className="flash-face flash-back flex flex-col items-center justify-between rounded-2xl border border-[#1E293B] bg-[#0F172A] p-6 text-center text-white shadow-xl sm:p-10">
+                <Badge className="bg-[#2563EB] text-white">Answer from your notes</Badge>
+                <p className="max-w-xl text-base font-medium leading-relaxed sm:text-xl">
                   {current
                     ? current.back
                     : "The complete source sentence will appear here."}
                 </p>
-                <span className="font-mono text-xs text-linen/65">
+                <span className="font-mono text-[11px] text-[#94A3B8] sm:text-xs">
                   Tap to return to prompt ↺
                 </span>
               </div>
             </motion.div>
           </div>
 
-          <div className="flex items-center justify-center gap-3">
+          <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
             <Button variant="outline" onClick={prev} disabled={!hasCards || index === 0}>
               <ChevronLeft className="h-4 w-4" />
               Previous

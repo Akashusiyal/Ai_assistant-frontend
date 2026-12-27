@@ -40,12 +40,14 @@ export default {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
-        terracotta: "#D95D39",
-        verdigris: "#1A7F72",
-        saffron: "#E3A024",
-        cypress: "#102421",
-        linen: "#F5F1E8",
-        ivory: "#FFFDF8",
+        // Semantic aliases mapped to Nordic Slate & Royal Sapphire palette
+        brand: "#2563EB",
+        terracotta: "#2563EB",   // Primary Royal Sapphire Blue
+        verdigris: "#059669",    // Crisp Emerald Success
+        saffron: "#D97706",      // Refined Amber Accent
+        cypress: "#0F172A",      // Deep Midnight Slate
+        linen: "#F8FAFC",        // Cool Alabaster Canvas
+        ivory: "#FFFFFF",        // Pure Crisp White
       },
       borderRadius: {
         lg: "var(--radius)",
@@ -53,9 +55,9 @@ export default {
         sm: "calc(var(--radius) - 4px)",
       },
       fontFamily: {
-        display: ['"Fraunces"', "Georgia", "serif"],
-        sans: ['"Plus Jakarta Sans"', "system-ui", "sans-serif"],
-        mono: ['"JetBrains Mono"', "ui-monospace", "monospace"],
+        display: ['"IBM Plex Sans"', '"Segoe UI"', "system-ui", "sans-serif"],
+        sans: ['"IBM Plex Sans"', '"Segoe UI"', "system-ui", "sans-serif"],
+        mono: ['"IBM Plex Mono"', "Consolas", "ui-monospace", "monospace"],
       },
       keyframes: {
         "accordion-down": {
@@ -68,8 +70,8 @@ export default {
         },
       },
       animation: {
-        "accordion-down": "accordion-down 0.25s ease-out",
-        "accordion-up": "accordion-up 0.25s ease-out",
+        "accordion-down": "accordion-down 0.22s ease-out",
+        "accordion-up": "accordion-up 0.22s ease-out",
       },
     },
   },
