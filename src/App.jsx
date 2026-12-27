@@ -54,7 +54,7 @@ const initialTasks = [
 ]
 const initialScores = [{ percentage: 60 }, { percentage: 80 }]
 const button = 'inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-bold transition active:scale-[.98] disabled:cursor-not-allowed disabled:opacity-65'
-const primary = `${button} bg-[#343477] text-white hover:bg-[#454598]`
+const primary = `${button} bg-[#56314f] text-white hover:bg-[#703f66]`
 const secondary = `${button} border border-line bg-paper text-pine hover:bg-mint`
 const field = 'min-h-11 w-full min-w-0 rounded-xl border border-line bg-paper px-3 py-2 text-sm text-ink placeholder:text-muted'
 const surface = 'rounded-[22px] border border-line bg-paper'
@@ -73,39 +73,62 @@ async function api(path, method = 'GET', data, signal) {
 }
 
 function HeroArtwork() {
-  return <svg aria-hidden="true" viewBox="0 0 500 296" className="h-full w-full overflow-visible">
-    <defs>
-      <pattern id="dots" width="13" height="13" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#454598" opacity=".4" /></pattern>
-      <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(42)"><line x1="0" y1="0" x2="0" y2="5" stroke="#25264f" strokeWidth="1" opacity=".5" /></pattern>
-    </defs>
-    <circle cx="273" cy="142" r="126" fill="url(#dots)" />
-    <circle cx="273" cy="142" r="113" fill="none" stroke="#5555a0" strokeDasharray="2 6" opacity=".72" />
-    <ellipse cx="267" cy="240" rx="142" ry="14" fill="#4d4b99" opacity=".18" />
-    <g className="motion-safe:animate-drift" stroke="#25264f" strokeWidth="2.2" strokeLinejoin="round">
-      <path d="M123 144 233 190 377 146l22 25-25 16-138 48-117-57c-9-5-9-25 4-34Z" fill="#444887" />
-      <path d="m129 157 106 48 153-46v14l-152 53-107-51c-7-4-7-13 0-18Z" fill="#f7f7ff" />
-      <path d="m133 168 104 49 144-49m-239-1 95 44 132-45" fill="none" strokeWidth="1" opacity=".65" />
-      <path d="m126 144 148-43 105 44-144 56Z" fill="#717bba" />
-      <path d="m144 121 129-49 107 47-1 20-130 53-105-49c-8-4-8-17 0-22Z" fill="#6c81c5" />
-      <path d="m150 128 101 48 126-52v13l-126 48-100-47c-5-3-5-8-1-10Z" fill="#f7f7ff" />
-      <path d="m144 121 130-54 105 49-129 55Z" fill="#a6c7f4" />
-      <path d="m165 120 108-45 86 41-109 46Z" fill="none" strokeWidth="1.2" />
-      <path d="m205 120 52-22 44 20-51 23Z" fill="#dbe9fc" strokeWidth="1.1" />
-      <path d="m216 121 37-16m-25 22 37-16m-25 22 36-16" fill="none" strokeWidth="1" />
-      <path d="m288 173 19-8v29l-9-4-10 11Z" fill="#d5eb9c" strokeWidth="1.4" />
-      <g transform="rotate(-17 320 90)">
-        <path d="M309 43h16v83l-8 17-8-17Z" fill="#d5eb9c" />
-        <path d="M309 54h16m-16 72h16m-12-67v62m8-62v62" fill="none" strokeWidth="1.2" />
-        <path d="m313 136 4 7 4-7Z" fill="#25264f" />
-        <path d="M309 43v-7q8-6 16 0v7Z" fill="#bcabf2" />
-      </g>
+  return <svg aria-hidden="true" viewBox="0 0 360 320" className="h-full w-full">
+    <defs><pattern id="sphere-paper" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#351d36" opacity=".21" /></pattern></defs>
+    <circle cx="180" cy="160" r="111" fill="#ffc3a9" />
+    <circle cx="180" cy="160" r="111" fill="url(#sphere-paper)" />
+    <g className="origin-center motion-safe:animate-orbit" fill="none" stroke="#f8c8dc" strokeWidth="1">
+      <circle cx="180" cy="160" r="138" strokeDasharray="2 5" />
+      <ellipse cx="180" cy="160" rx="156" ry="67" transform="rotate(-37 180 160)" />
+      <circle cx="292" cy="80" r="6" fill="#deef85" stroke="none" />
+      <circle cx="54" cy="216" r="4" fill="#ffb899" stroke="none" />
     </g>
-    <g fill="none" stroke="#343477" strokeWidth="1.6" strokeLinecap="round">
-      <path d="M119 72q-1 20-19 20 18 1 19 19 1-18 18-19-17 0-18-20ZM391 61q0 12-12 12 12 0 12 12 0-12 12-12-12 0-12-12ZM424 146v16m-8-8h16M99 203v13m-6-6h13m285 10 8 7m-3-17 14 2M171 57l-8-8m18 2-2-12" />
-      <circle cx="390" cy="193" r="4" fill="url(#hatch)" /><circle cx="151" cy="73" r="3" /><circle cx="416" cy="107" r="3" />
+    <g className="motion-safe:animate-drift" stroke="#351d36" strokeWidth="2.4" strokeLinejoin="round">
+      <path d="M70 104Q127 82 180 119q53-37 110-15v112q-59-17-110 19-51-36-110-19Z" fill="#f58c82" />
+      <path d="M79 94q55-18 101 21 46-39 101-21v110q-58-13-101 23-43-36-101-23Z" fill="#fff3d9" />
+      <path d="M180 115v112m-84-104q34-4 65 13m-65 8q34-4 65 13m-65 8q27-3 49 8m57-38q28-17 60-13m-60 36q28-17 60-13m-60 36q23-14 44-15" fill="none" strokeLinecap="round" />
+      <path d="M227 92v62l12-11 12 5V85" fill="#deef85" />
     </g>
-    <g transform="rotate(-9 102 164)"><rect x="45" y="150" width="92" height="25" rx="3" fill="#e7f3c6" stroke="#343477" /><text x="91" y="166.5" textAnchor="middle" fill="#25264f" fontFamily="monospace" fontWeight="bold" fontSize="9" letterSpacing="1">STUDY CLUB</text></g>
+    <path d="M298 135q0 17-17 17 17 0 17 17 0-17 17-17-17 0-17-17ZM76 54q0 13-13 13 13 0 13 13 0-13 13-13-13 0-13-13Z" fill="#deef85" />
+    <path d="M103 251h18m-9-9v18m147-196h14m-7-7v14" stroke="#fff3d9" strokeLinecap="round" />
   </svg>
+}
+
+function Ambient() {
+  return <div aria-hidden="true" className="pointer-events-none fixed inset-0 overflow-hidden">
+    <div className="absolute -right-32 -top-48 size-[38rem] rounded-full bg-[#ffad94]/25 blur-3xl motion-safe:animate-aurora" />
+    <div className="absolute -bottom-56 left-[15%] size-[36rem] rounded-full bg-[#cde173]/25 blur-3xl motion-safe:animate-aurora motion-safe:[animation-delay:-7s]" />
+    <div className="absolute inset-0 bg-[radial-gradient(#7b46631a_1px,transparent_1px)] bg-size-[20px_20px]" />
+  </div>
+}
+
+function Startup() {
+  return <div className="relative isolate grid min-h-dvh place-items-center overflow-hidden bg-[#351d36] px-6 text-[#fff3e5]">
+    <Ambient />
+    <div role="status" className="relative w-full max-w-xs text-center">
+      <div aria-hidden="true" className="relative mx-auto mb-6 grid size-24 place-items-center">
+        <div className="absolute inset-0 rounded-full border border-dashed border-[#ffc3a9] motion-safe:animate-orbit" />
+        <div className="grid size-16 place-items-center rounded-2xl bg-[#deef85] text-[#351d36]"><Icon name="spark" size={30} /></div>
+      </div>
+      <p className={`${heading} text-4xl`}>StudySphere<span className="text-[#deef85]">.</span></p>
+      <p className="mt-3 text-sm text-[#f3d8e5]">Connecting to your study workspace…</p>
+      <div aria-hidden="true" className="mx-auto mt-6 h-1 w-44 overflow-hidden rounded-full bg-[#694960]"><div className="h-full w-1/3 rounded-full bg-[#deef85] motion-safe:animate-loading-scan" /></div>
+    </div>
+  </div>
+}
+
+function FocusTimer({ minutes, remaining, running, setMinutes, onToggle, onReset }) {
+  const display = `${String(Math.floor(remaining / 60)).padStart(2, '0')}:${String(remaining % 60).padStart(2, '0')}`
+  const elapsed = Math.min(100, Math.max(0, 100 - remaining * 100 / (minutes * 60)))
+  return <section aria-labelledby="focus-title" className="relative flex min-w-0 flex-col overflow-hidden rounded-[26px] border border-[#e7b2a1] bg-[#ffc9b5] p-5 sm:p-6">
+    <div aria-hidden="true" className="pointer-events-none absolute -right-14 -top-14 size-48 rounded-full border border-[#ae655680] ring-12 ring-[#fff3e540]" />
+    <div className="relative flex items-center justify-between gap-2"><span className={`${eyebrow} text-[#693d43]`}>Focus room</span><span className="grid size-10 place-items-center rounded-xl bg-[#fff1e8] text-pine"><Icon name="clock" size={19} /></span></div>
+    <h2 id="focus-title" className={`${heading} relative mt-3 text-2xl`}>One thing at a time.</h2>
+    <p aria-label={`${Math.floor(remaining / 60)} minutes and ${remaining % 60} seconds remaining`} className="relative mt-2 font-display text-[clamp(3rem,5vw,4.75rem)] font-bold leading-none tracking-[-.07em] tabular-nums">{display}</p>
+    <div aria-hidden="true" className="relative my-4 h-1.5 overflow-hidden rounded-full bg-[#b06b63]"><div className="h-full rounded-full bg-[#351d36] transition-[width]" style={{ width: `${elapsed}%` }} /></div>
+    <div role="group" aria-label="Focus duration" className="relative grid grid-cols-3 gap-1.5">{[15, 25, 45].map(value => <button key={value} type="button" aria-pressed={minutes === value} disabled={running} onClick={() => setMinutes(value)} className={`min-h-11 cursor-pointer rounded-lg px-1 text-sm font-bold disabled:cursor-not-allowed ${minutes === value ? 'bg-[#351d36] text-white' : 'border border-[#b57064] bg-[#fff1e8] text-pine hover:bg-white'}`}>{value} min</button>)}</div>
+    <div className="relative mt-auto flex flex-wrap gap-2 pt-4"><button className={`${primary} flex-1`} onClick={onToggle}>{running ? 'Pause' : remaining === minutes * 60 || remaining === 0 ? 'Start focus' : 'Resume'}</button><button className={`${button} border border-[#b57064] bg-[#fff1e8] text-pine hover:bg-white`} onClick={onReset}>Reset</button></div>
+  </section>
 }
 
 const tools = [
@@ -152,6 +175,10 @@ export default function App() {
   const [amount, setAmount] = useState(3)
   const [notice, setNotice] = useState('')
   const [busy, setBusy] = useState(false)
+  const [motionPaused, setMotionPaused] = useState(false)
+  const [focusMinutes, setFocusMinutes] = useState(25)
+  const [focusRemaining, setFocusRemaining] = useState(25 * 60)
+  const [focusEnd, setFocusEnd] = useState(null)
   const main = useRef(null)
   const rail = useRef(null)
   const upload = useRef(null)
@@ -207,6 +234,59 @@ export default function App() {
     pendingViewFocus.current = false
     main.current?.focus({ preventScroll: true })
   }, [view, modal])
+
+  useEffect(() => {
+    if (!focusEnd) return
+    const tick = () => {
+      const remaining = Math.max(0, Math.ceil((focusEnd - Date.now()) / 1000))
+      setFocusRemaining(remaining)
+      if (!remaining) {
+        setFocusEnd(null)
+        setNotice('Focus session complete. Take a short break.')
+      }
+    }
+    const interval = window.setInterval(tick, 250)
+    return () => window.clearInterval(interval)
+  }, [focusEnd])
+
+  useEffect(() => {
+    if (mode === 'checking' || motionPaused || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (!('IntersectionObserver' in window) || !Element.prototype.animate) return
+    const animations = []
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return
+        const delay = Number(entry.target.dataset.reveal) || 0
+        animations.push(entry.target.animate(
+          [{ opacity: .55, translate: '0 18px' }, { opacity: 1, translate: '0 0' }],
+          { duration: 480, delay, easing: 'cubic-bezier(.2,.75,.3,1)' },
+        ))
+        observer.unobserve(entry.target)
+      })
+    }, { threshold: .12 })
+    main.current?.querySelectorAll('[data-reveal]').forEach(element => observer.observe(element))
+    return () => { observer.disconnect(); animations.forEach(animation => animation.cancel()) }
+  }, [mode, view, motionPaused])
+
+  function chooseFocusMinutes(minutes) {
+    setFocusEnd(null); setFocusMinutes(minutes); setFocusRemaining(minutes * 60)
+  }
+  function toggleFocus() {
+    if (focusEnd) {
+      setFocusRemaining(Math.max(0, Math.ceil((focusEnd - Date.now()) / 1000)))
+      setFocusEnd(null)
+    } else {
+      const remaining = focusRemaining || focusMinutes * 60
+      setFocusRemaining(remaining); setFocusEnd(Date.now() + remaining * 1000)
+    }
+  }
+  function moveSpotlight(event) {
+    if (motionPaused || event.pointerType !== 'mouse' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const hero = event.currentTarget
+    const bounds = hero.getBoundingClientRect()
+    hero.style.setProperty('--spot-x', `${event.clientX - bounds.left}px`)
+    hero.style.setProperty('--spot-y', `${event.clientY - bounds.top}px`)
+  }
 
   function go(next) {
     if (modal || next !== view) pendingViewFocus.current = true
@@ -310,83 +390,92 @@ export default function App() {
 
   const disabled = busy || mode === 'checking'
   const studyDisabled = disabled || !canStudy
-  const navButton = (item) => <button key={item.id} onClick={() => go(item.id)} aria-current={view === item.id ? 'page' : undefined} className={`flex min-h-11 w-full cursor-pointer items-center gap-3 rounded-xl px-3 text-left text-sm font-semibold transition ${view === item.id ? 'bg-[#d9d7ff] text-[#25264f] focus-visible:outline-[#d9d7ff]' : 'text-[#ecedff] hover:bg-[#383967]'}`}><Icon name={item.icon} size={18} />{item.title}</button>
+  const navButton = (item) => <button key={item.id} onClick={() => go(item.id)} aria-current={view === item.id ? 'page' : undefined} className={`group flex min-h-11 w-full cursor-pointer items-center gap-3 rounded-xl px-3 text-left text-sm font-semibold transition ${view === item.id ? 'bg-[#deef85] text-[#351d36] focus-visible:outline-[#deef85]' : 'text-[#f6e6ef] hover:bg-[#52314e]'}`}><Icon name={item.icon} size={18} /><span className="flex-1">{item.title}</span>{view === item.id && <Icon name="diagonal" size={14} />}</button>
   const taskList = (items) => <ul className="divide-y divide-line">{items.map(item => <li key={item.id} className="flex min-h-15 items-center gap-3 py-2">
     <button aria-label={`Mark ${item.task} ${item.completed ? 'incomplete' : 'complete'}`} aria-pressed={item.completed} disabled={disabled} onClick={() => changeTask(item)} className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-xl hover:bg-mint"><span className={`grid size-5 place-items-center rounded-md border ${item.completed ? 'border-pine bg-pine text-white' : 'border-[#759383]'}`}>{item.completed && <Icon name="check" size={14} />}</span></button>
     <span className={`min-w-0 flex-1 break-words text-sm font-semibold ${item.completed ? 'text-muted line-through' : ''}`}>{item.task}</span>
     <span className="text-right text-sm text-muted">{item.due_date === relativeDate(0) ? 'Today' : item.due_date === relativeDate(1) ? 'Tomorrow' : item.due_date ? new Date(`${item.due_date}T12:00:00`).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : 'No due date'}</span>
     {view === 'planner' && <button disabled={disabled} onClick={() => changeTask(item, true)} aria-label={`Delete ${item.task}`} className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-xl text-muted hover:bg-peach"><Icon name="close" size={16} /></button>}
   </li>)}</ul>
-  return <div className="min-h-screen bg-canvas text-ink lg:pl-[238px]">
-    <div aria-hidden="true" className="pointer-events-none fixed inset-x-0 top-0 z-50 h-0.5"><div ref={rail} className="h-full origin-left scale-x-0 bg-[#7064c3] motion-reduce:hidden" /></div>
-    <aside className="fixed inset-y-0 left-0 z-30 hidden w-[238px] flex-col overflow-y-auto bg-[#25264f] px-4 py-6 lg:flex">
-      <button onClick={() => go('overview')} className="flex min-h-11 cursor-pointer items-center gap-3 px-2 text-left text-white"><span className="grid size-10 place-items-center rounded-[12px] bg-[#d9d7ff] text-pine"><Icon name="spark" size={22} /></span><span className="font-display text-[23px] font-bold tracking-[-.06em]">StudySphere<span className="text-[#d5eb9c]">.</span></span></button>
-      <p className={`${eyebrow} mb-3 mt-11 px-3 text-[#bfc3e8]`}>Workspace</p>
+  if (mode === 'checking') return <Startup />
+
+  return <div data-motion={motionPaused ? 'paused' : 'playing'} className="relative isolate min-h-screen bg-canvas text-ink lg:pl-[238px]">
+    <Ambient />
+    <div aria-hidden="true" className="pointer-events-none fixed inset-x-0 top-0 z-50 h-0.5"><div ref={rail} className="h-full origin-left scale-x-0 bg-[#a9516d] motion-reduce:hidden" /></div>
+    <aside className="fixed inset-y-0 left-0 z-30 hidden w-[238px] flex-col overflow-y-auto bg-[#351d36] px-4 py-6 lg:flex">
+      <button onClick={() => go('overview')} className="flex min-h-11 cursor-pointer items-center gap-3 px-2 text-left text-white"><span className="grid size-10 shrink-0 place-items-center rounded-[12px] bg-[#ffc9b5] text-pine"><Icon name="spark" size={22} /></span><span className="font-display text-[23px] font-bold tracking-[-.06em]">StudySphere<span className="text-[#deef85]">.</span></span></button>
+      <p className={`${eyebrow} mb-3 mt-10 px-3 text-[#e7bfd9]`}>Workspace</p>
       <nav aria-label="Workspace" className="space-y-1">{nav.slice(0, 6).map(navButton)}</nav>
-      <p className={`${eyebrow} mb-3 mt-8 px-3 text-[#bfc3e8]`}>Your semester</p>
+      <p className={`${eyebrow} mb-3 mt-8 px-3 text-[#e7bfd9]`}>Your semester</p>
       <nav aria-label="Your semester" className="space-y-1">{nav.slice(6).map(navButton)}</nav>
-      <div className="mt-auto pt-8"><div className="rounded-2xl border border-[#555685] bg-[#34355e] p-3"><div className="flex items-center gap-3"><span className="grid size-9 shrink-0 place-items-center rounded-full bg-peach text-pine"><Icon name="spark" size={17} /></span><div><p className="text-sm font-bold text-white">Student workspace</p><p className="text-sm text-[#d8dafa]">{online ? 'Backend connected' : mode === 'checking' ? 'Connecting…' : 'Demo session'}</p></div></div></div></div>
+      <div className="mt-auto pt-8"><div className="rounded-2xl border border-[#77546e] bg-[#4a2b46] p-3"><div className="flex items-center gap-3"><span className="grid size-9 shrink-0 place-items-center rounded-full bg-peach text-pine"><Icon name="spark" size={17} /></span><div><p className="text-sm font-bold text-white">Student workspace</p><p className="text-sm text-[#f2dbe9]">{online ? 'Backend connected' : 'Demo session'}</p></div></div></div></div>
     </aside>
 
     <header className="sticky top-0 z-20 border-b border-line bg-canvas/95 backdrop-blur">
       <div className="mx-auto flex min-h-16 max-w-[1440px] items-center justify-between gap-2 px-4 sm:px-8 lg:px-9">
         <div className="flex min-w-0 items-center gap-2 sm:gap-3">
           <button aria-label="Open navigation" onClick={() => setModal('menu')} className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-xl text-pine hover:bg-mint lg:hidden"><Icon name="menu" /></button>
-          <span className="truncate font-display text-lg font-bold tracking-tight text-pine lg:hidden">StudySphere<span className="text-[#5442a3]">.</span></span>
+          <span className="truncate font-display text-lg font-bold tracking-tight text-pine lg:hidden">StudySphere<span className="text-[#9b3d5d]">.</span></span>
           <div className="hidden items-center gap-3 text-sm lg:flex"><span className="text-muted">Workspace</span><span className="text-muted">/</span><span className="font-bold">{active.title}</span></div>
         </div>
         <div className="flex shrink-0 items-center gap-2 sm:gap-3">
           <button aria-label="Search study tools" onClick={() => { setFilter(''); setModal('search') }} className={`${secondary} px-3 sm:px-3.5`}><Icon name="search" size={17} /><span className="hidden sm:inline">Quick search</span><kbd className="hidden rounded-md border border-line px-1.5 py-0.5 text-xs text-muted md:inline">⌘ K</kbd></button>
-          <span className="hidden items-center gap-2 rounded-full border border-line bg-paper px-3 py-1.5 text-xs font-bold text-pine min-[420px]:inline-flex"><span className={`size-2 rounded-full ${online ? 'bg-[#3f8059]' : 'bg-[#a36432]'}`} />{online ? 'Online' : mode === 'checking' ? 'Connecting' : 'Demo mode'}</span>
+          <span className="hidden items-center gap-2 rounded-full border border-line bg-paper px-3 py-1.5 text-xs font-bold text-pine min-[420px]:inline-flex"><span className={`size-2 rounded-full ${online ? 'bg-[#3f8059]' : 'bg-[#a36432]'}`} />{online ? 'Online' : 'Demo mode'}</span>
         </div>
       </div>
     </header>
 
-    <main ref={main} tabIndex={-1} className="mx-auto max-w-[1440px] px-4 pb-10 pt-6 outline-none sm:px-8 sm:pt-8 lg:px-9">
+    <main ref={main} tabIndex={-1} className="relative mx-auto max-w-[1440px] px-4 pb-10 pt-6 outline-none sm:px-8 sm:pt-8 lg:px-9">
       <input ref={upload} type="file" accept=".pdf,application/pdf" className="hidden" onChange={event => { const file = event.currentTarget.files?.[0]; event.currentTarget.value = ''; void uploadFile(file) }} />
       <div role="status" className={notice ? 'fixed inset-x-4 bottom-4 z-40 mx-auto flex max-w-xl items-center justify-between gap-3 rounded-xl bg-pine px-4 py-2 text-sm font-semibold text-white shadow-lg' : 'sr-only'}>
-        {notice}{notice && <button aria-label="Dismiss notification" className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-xl hover:bg-[#393a70]" onClick={() => setNotice('')}><Icon name="close" size={18} /></button>}
+        {notice}{notice && <button aria-label="Dismiss notification" className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-xl hover:bg-[#56314f]" onClick={() => setNotice('')}><Icon name="close" size={18} /></button>}
       </div>
 
       {view === 'overview' ? <div key="overview" className="motion-safe:animate-arrive">
-        <section aria-labelledby="hero-title" className="relative isolate grid overflow-hidden rounded-[26px] border border-[#c5c3ec] bg-[#e0e0fa] bg-linear-to-br from-[#eeebff] to-[#c9d9f8] md:min-h-[302px] md:grid-cols-[1.1fr_.9fr]">
-          <div className="relative z-10 p-6 sm:p-9 lg:py-9">
-            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#b4c483] bg-[#e7f3c6] px-3 py-1.5 text-xs font-bold uppercase tracking-[.12em] text-pine"><Icon name="spark" size={13} /> The student workspace</div>
-            <h1 id="hero-title" className={`${heading} text-[clamp(2.65rem,5.5vw,5.15rem)] leading-[.98] text-pine`}>Study smarter.<br /><span className="text-[#51489a]">Stress less.</span></h1>
-            <p className="mt-4 max-w-[400px] text-sm leading-6 text-[#454865] sm:text-base">From lecture PDFs to last-minute revision, bring your whole study routine together in one calm space.</p>
-            <div className="mt-5 flex flex-wrap gap-2.5"><button disabled={disabled} className={primary} onClick={() => upload.current?.click()}><Icon name="upload" size={17} /> Upload a PDF</button><button disabled={disabled} className={`${button} border border-[#a4a8cd] bg-[#f4f2ff] text-[#25264f] hover:bg-[#e6e4fb]`} onClick={() => void loadSample()}>Try a sample <Icon name="arrow" size={16} /></button></div>
-          </div>
-          <div className="relative -mt-6 h-44 px-3 sm:h-56 md:-ml-14 md:mt-0 md:h-full md:px-0 lg:-ml-10"><div className="absolute inset-0 sm:inset-x-4 md:inset-0"><HeroArtwork /></div></div>
-        </section>
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-2"><p className="font-display text-lg font-bold">Study desk <span className="ml-2 align-middle font-mono text-xs font-normal text-muted">/ 01</span></p><p className="flex items-center gap-2 text-sm font-medium text-muted"><Icon name="calendar" size={16} />{fmtDate(new Date())}</p></div>
+        <div className="grid gap-4 xl:grid-cols-[minmax(0,2.25fr)_minmax(270px,1fr)]">
+          <section aria-labelledby="hero-title" onPointerMove={moveSpotlight} className="relative isolate grid min-w-0 overflow-hidden rounded-[26px] bg-[#351d36] text-[#fff3e5] sm:min-h-[340px] sm:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_var(--spot-x,78%)_var(--spot-y,35%),#825069_0%,transparent_65%)]" />
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(#f8c8dc22_1px,transparent_1px)] bg-size-[18px_18px]" />
+            <div className="relative z-10 p-6 sm:p-8">
+              <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-[#deef85] px-3 py-1.5 text-xs font-bold uppercase tracking-[.12em] text-[#351d36]"><Icon name="spark" size={13} /> Campus edition</div>
+              <h1 id="hero-title" className={`${heading} text-[clamp(2.6rem,4.6vw,4.9rem)] leading-[.94]`}>Make it<br /><span className="text-[#ffc4ad]">stick.</span></h1>
+              <p className="mt-4 max-w-[360px] text-sm leading-6 text-[#f6dfe9] sm:text-base">Turn lecture notes into flashcards, quizzes, and a study plan you can actually keep.</p>
+              <div className="mt-5 flex flex-wrap gap-2.5"><button disabled={disabled} className={`${button} bg-[#deef85] text-[#351d36] hover:bg-[#eef8ba]`} onClick={() => upload.current?.click()}><Icon name="upload" size={17} /> Upload a PDF</button><button disabled={disabled} className={`${button} border border-[#bd91ac] bg-[#52314e] text-white hover:bg-[#693d62]`} onClick={() => void loadSample()}>Try a sample <Icon name="arrow" size={16} /></button></div>
+            </div>
+            <div className="relative mx-auto -mt-4 h-52 w-full max-w-sm sm:mt-0 sm:h-full sm:max-w-none"><div className="absolute inset-0 sm:-inset-x-4"><HeroArtwork /></div></div>
+          </section>
+          <FocusTimer minutes={focusMinutes} remaining={focusRemaining} running={Boolean(focusEnd)} setMinutes={chooseFocusMinutes} onToggle={toggleFocus} onReset={() => chooseFocusMinutes(focusMinutes)} />
+        </div>
 
         <section aria-labelledby="snapshot-title" className="mt-7">
-          <div className="mb-3 flex flex-wrap items-end justify-between gap-x-4 gap-y-1"><h2 id="snapshot-title" className={`${heading} text-2xl`}>Your snapshot</h2><p className="flex items-center gap-2 text-sm font-medium text-muted"><Icon name="calendar" size={16} />{fmtDate(new Date())}</p></div>
+          <div className="mb-3 flex flex-wrap items-end justify-between gap-x-4 gap-y-1"><h2 id="snapshot-title" className={`${heading} text-2xl`}>Your snapshot</h2><button onClick={() => go('progress')} className={`${button} text-pine hover:bg-mint`}>View progress <Icon name="diagonal" size={16} /></button></div>
           <div className="grid gap-3 sm:grid-cols-3 sm:gap-4">
             {[
               { icon: 'file', tone: 'bg-mint', label: 'Active documents', value: doc.loaded ? '1' : '0', detail: doc.loaded ? fileName : 'Ready for your first PDF', target: 'documents' },
               { icon: 'quiz', tone: 'bg-lilac', label: 'Quizzes completed', value: String(scores.length), detail: scores.length ? `${average}% average score` : 'Your results appear here', target: 'progress' },
               { icon: 'calendar', tone: 'bg-peach', label: 'Planner tasks', value: `${completed}/${tasks.length}`, detail: `${tasks.length - completed} still to do`, target: 'planner' },
-            ].map(stat => <button key={stat.label} onClick={() => go(stat.target)} className={`${surface} group flex min-w-0 cursor-pointer items-start gap-3 p-4 text-left transition hover:-translate-y-0.5 hover:border-[#8ba796] sm:p-4 xl:p-5`}>
+            ].map((stat, index) => <button key={stat.label} data-reveal={index * 65} onClick={() => go(stat.target)} className={`${surface} group flex min-w-0 cursor-pointer items-start gap-3 p-4 text-left transition hover:-translate-y-0.5 hover:border-[#a8798a] sm:p-4 xl:p-5`}>
               <span className={`grid size-11 shrink-0 place-items-center rounded-xl text-pine ${stat.tone}`}><Icon name={stat.icon} /></span><span className="min-w-0 flex-1"><span className="block text-sm font-semibold text-muted">{stat.label}</span><span className={`${heading} my-1 block text-[30px]`}>{stat.value}</span><span className="block truncate text-sm text-muted" title={stat.detail}>{stat.detail}</span></span><Icon name="diagonal" size={16} />
             </button>)}
           </div>
         </section>
 
-        <section aria-labelledby="tools-title" className="mt-8 motion-safe:animate-reveal motion-safe:[animation-timeline:view()] motion-safe:[animation-range:entry_0%_cover_25%]">
-          <div className="mb-4"><h2 id="tools-title" className={`${heading} text-[28px]`}>Study toolkit</h2><p className="mt-1 text-sm leading-6 text-muted">Pick a tool and get back into the flow.</p></div>
+        <section aria-labelledby="tools-title" className="mt-8">
+          <div className="mb-4 border-t border-line pt-5"><p className={`${eyebrow} mb-2 text-[#85405a]`}>Practice, plan, repeat</p><h2 id="tools-title" className={`${heading} text-[34px]`}>Study toolkit</h2><p className="mt-1 text-sm leading-6 text-muted">Choose what you want to work on next.</p></div>
           <div className="grid gap-3 sm:grid-cols-2 sm:gap-4 xl:grid-cols-3">
-            {tools.map((tool, index) => <button key={tool.id} onClick={() => go(tool.id)} className={`${surface} group flex min-w-0 cursor-pointer flex-col items-start p-5 text-left transition hover:-translate-y-1 hover:border-[#8ba796] hover:shadow-[0_10px_24px_#203b2712]`}>
-              <span className="mb-4 flex w-full items-start justify-between"><span className={`grid size-11 place-items-center rounded-xl text-pine ${tool.tone}`}><Icon name={tool.icon} /></span><span className="rounded-full border border-line px-2.5 py-1 font-mono text-xs font-semibold text-muted">0{index + 1}</span></span>
-              <span className={`${heading} text-[22px]`}>{tool.label}</span><span className="mb-4 mt-1.5 flex-1 text-sm leading-6 text-muted">{tool.description}</span><span className="inline-flex min-h-8 items-center gap-2 text-sm font-bold text-pine">{tool.action}<span className="transition-transform group-hover:translate-x-1"><Icon name="arrow" size={16} /></span></span>
+            {tools.map((tool, index) => <button key={tool.id} data-reveal={(index % 3) * 65} onClick={() => go(tool.id)} className={`${surface} group flex min-w-0 cursor-pointer flex-col items-start overflow-hidden p-2 text-left transition hover:-translate-y-1 hover:border-[#a8798a] hover:shadow-[0_10px_24px_#351d361a]`}>
+              <span className={`relative mb-4 flex min-h-16 w-full items-center justify-between overflow-hidden rounded-2xl p-3 ${tool.tone}`}><span aria-hidden="true" className="absolute right-10 top-1/2 -translate-y-1/2 font-display text-7xl font-bold leading-none text-[#351d36]/10 transition-transform group-hover:scale-110">0{index + 1}</span><span className="grid size-10 place-items-center rounded-xl bg-paper text-pine"><Icon name={tool.icon} /></span><span className="relative grid size-8 place-items-center rounded-full bg-paper text-pine transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"><Icon name="diagonal" size={16} /></span></span>
+              <span className={`${heading} mx-3 text-[22px]`}>{tool.label}</span><span className="mx-3 mb-4 mt-1.5 flex-1 text-sm leading-6 text-muted">{tool.description}</span><span className="mx-3 mb-2 inline-flex min-h-8 items-center gap-2 text-sm font-bold text-pine">{tool.action}<span className="transition-transform group-hover:translate-x-1"><Icon name="arrow" size={16} /></span></span>
             </button>)}
           </div>
         </section>
-        <section aria-labelledby="up-next" className={`${surface} mt-7 p-4 sm:p-6 motion-safe:animate-reveal motion-safe:[animation-timeline:view()] motion-safe:[animation-range:entry_0%_cover_25%]`}>
+        <section aria-labelledby="up-next" data-reveal="0" className={`${surface} mt-7 p-4 sm:p-6`}>
           <div className="flex flex-wrap items-center justify-between gap-2"><h2 id="up-next" className={`${heading} text-2xl`}>Up next</h2><button className={secondary} onClick={() => go('planner')}>View planner <Icon name="arrow" size={17} /></button></div>
           {tasks.some(item => !item.completed) ? taskList(tasks.filter(item => !item.completed).sort((a, b) => a.due_date.localeCompare(b.due_date)).slice(0, 3)) : <p className="mt-4 text-sm text-muted">Nothing due. Add a study task in your planner.</p>}
         </section>
       </div> : <div key={view} className="motion-safe:animate-arrive">
-        <div className="mb-6 rounded-[26px] border border-[#c5c3ec] bg-[#e0e0fa] p-6 sm:p-9">
+        <div className="mb-6 rounded-[26px] border border-[#e7b2a1] bg-[#ffdcd1] p-6 sm:p-9">
           <span className="mb-3 grid size-11 place-items-center rounded-xl bg-paper text-pine"><Icon name={active.icon} /></span>
           <h1 className={`${heading} text-4xl text-pine sm:text-5xl`}>{active.title}</h1>
           <p className="mt-3 max-w-xl text-sm leading-6 text-muted sm:text-base">{tools.find(tool => tool.id === view)?.description || 'See how your practice adds up over time.'}</p>
@@ -432,11 +521,11 @@ export default function App() {
           {view === 'progress' && <>
             <h2 className={`${heading} text-2xl`}>Quiz performance</h2>
             <div className="my-5 grid gap-3 sm:grid-cols-2"><div className="rounded-2xl bg-mint p-4"><p className="text-sm text-muted">Quizzes completed</p><p className={`${heading} mt-1 text-3xl`}>{scores.length}</p></div><div className="rounded-2xl bg-lilac p-4"><p className="text-sm text-muted">Average score</p><p className={`${heading} mt-1 text-3xl`}>{scores.length ? `${average}%` : '—'}</p></div></div>
-            {scores.length ? <ol className="space-y-3" aria-label="Recent quiz scores">{scores.slice(-8).map((score, index) => <li key={index} className="grid grid-cols-[auto_1fr_auto] items-center gap-3 text-sm"><span>Quiz {Math.max(0, scores.length - 8) + index + 1}</span><div className="h-2 overflow-hidden rounded-full bg-lilac"><div className="h-full rounded-full bg-[#5852a4]" style={{ width: `${Math.max(0, Math.min(100, score.percentage))}%` }} /></div><span className="min-w-10 text-right font-bold">{score.percentage}%</span></li>)}</ol> : <p className="text-sm text-muted">Take a quiz to start tracking your results.</p>}
+            {scores.length ? <ol className="space-y-3" aria-label="Recent quiz scores">{scores.slice(-8).map((score, index) => <li key={index} className="grid grid-cols-[auto_1fr_auto] items-center gap-3 text-sm"><span>Quiz {Math.max(0, scores.length - 8) + index + 1}</span><div className="h-2 overflow-hidden rounded-full bg-lilac"><div className="h-full rounded-full bg-[#874962]" style={{ width: `${Math.max(0, Math.min(100, score.percentage))}%` }} /></div><span className="min-w-10 text-right font-bold">{score.percentage}%</span></li>)}</ol> : <p className="text-sm text-muted">Take a quiz to start tracking your results.</p>}
           </>}
         </section>
       </div>}
-      <footer className="mt-9 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-5 text-sm text-muted"><span className="font-bold text-pine">StudySphere · Made by Akash Usiyal</span><span>{online ? 'Connected to your study backend' : mode === 'checking' ? 'Checking backend connection' : 'Demo mode · Changes aren’t saved after refresh'}</span></footer>
+      <footer className="mt-9 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-5 text-sm text-muted"><span className="font-bold text-pine">StudySphere · Made by Akash Usiyal</span><span>{online ? 'Connected to your study backend' : 'Demo mode · Changes aren’t saved after refresh'}</span><button aria-pressed={motionPaused} onClick={() => setMotionPaused(value => !value)} className={secondary}>{motionPaused ? 'Resume animations' : 'Pause animations'}</button></footer>
     </main>
 
     {modal === 'menu' && <Modal title="Workspace" onClose={() => setModal(null)}><nav aria-label="Mobile workspace" className="space-y-1">{nav.map(item => <button key={item.id} onClick={() => go(item.id)} aria-current={view === item.id ? 'page' : undefined} className={`flex min-h-11 w-full cursor-pointer items-center gap-3 rounded-xl px-3 text-left text-sm font-semibold text-pine ${view === item.id ? 'bg-mint' : 'hover:bg-canvas'}`}><Icon name={item.icon} />{item.title}</button>)}</nav></Modal>}
