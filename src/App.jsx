@@ -54,7 +54,7 @@ const initialTasks = [
 ]
 const initialScores = [{ percentage: 60 }, { percentage: 80 }]
 const button = 'inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-bold transition active:scale-[.98] disabled:cursor-not-allowed disabled:opacity-65'
-const primary = `${button} bg-pine text-white hover:bg-[#275044]`
+const primary = `${button} bg-[#343477] text-white hover:bg-[#454598]`
 const secondary = `${button} border border-line bg-paper text-pine hover:bg-mint`
 const field = 'min-h-11 w-full min-w-0 rounded-xl border border-line bg-paper px-3 py-2 text-sm text-ink placeholder:text-muted'
 const surface = 'rounded-[22px] border border-line bg-paper'
@@ -75,36 +75,36 @@ async function api(path, method = 'GET', data, signal) {
 function HeroArtwork() {
   return <svg aria-hidden="true" viewBox="0 0 500 296" className="h-full w-full overflow-visible">
     <defs>
-      <pattern id="dots" width="13" height="13" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#365b46" opacity=".34" /></pattern>
-      <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(42)"><line x1="0" y1="0" x2="0" y2="5" stroke="#15382e" strokeWidth="1" opacity=".5" /></pattern>
+      <pattern id="dots" width="13" height="13" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#454598" opacity=".4" /></pattern>
+      <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(42)"><line x1="0" y1="0" x2="0" y2="5" stroke="#25264f" strokeWidth="1" opacity=".5" /></pattern>
     </defs>
     <circle cx="273" cy="142" r="126" fill="url(#dots)" />
-    <circle cx="273" cy="142" r="113" fill="none" stroke="#315544" strokeDasharray="2 6" opacity=".72" />
-    <ellipse cx="267" cy="240" rx="142" ry="14" fill="#1c503b" opacity=".13" />
-    <g className="motion-safe:animate-drift" stroke="#183b2f" strokeWidth="2.2" strokeLinejoin="round">
-      <path d="M123 144 233 190 377 146l22 25-25 16-138 48-117-57c-9-5-9-25 4-34Z" fill="#244b3d" />
-      <path d="m129 157 106 48 153-46v14l-152 53-107-51c-7-4-7-13 0-18Z" fill="#fbf5df" />
+    <circle cx="273" cy="142" r="113" fill="none" stroke="#5555a0" strokeDasharray="2 6" opacity=".72" />
+    <ellipse cx="267" cy="240" rx="142" ry="14" fill="#4d4b99" opacity=".18" />
+    <g className="motion-safe:animate-drift" stroke="#25264f" strokeWidth="2.2" strokeLinejoin="round">
+      <path d="M123 144 233 190 377 146l22 25-25 16-138 48-117-57c-9-5-9-25 4-34Z" fill="#444887" />
+      <path d="m129 157 106 48 153-46v14l-152 53-107-51c-7-4-7-13 0-18Z" fill="#f7f7ff" />
       <path d="m133 168 104 49 144-49m-239-1 95 44 132-45" fill="none" strokeWidth="1" opacity=".65" />
-      <path d="m126 144 148-43 105 44-144 56Z" fill="#48775d" />
-      <path d="m144 121 129-49 107 47-1 20-130 53-105-49c-8-4-8-17 0-22Z" fill="#c57655" />
-      <path d="m150 128 101 48 126-52v13l-126 48-100-47c-5-3-5-8-1-10Z" fill="#fbf5df" />
-      <path d="m144 121 130-54 105 49-129 55Z" fill="#e9a083" />
+      <path d="m126 144 148-43 105 44-144 56Z" fill="#717bba" />
+      <path d="m144 121 129-49 107 47-1 20-130 53-105-49c-8-4-8-17 0-22Z" fill="#6c81c5" />
+      <path d="m150 128 101 48 126-52v13l-126 48-100-47c-5-3-5-8-1-10Z" fill="#f7f7ff" />
+      <path d="m144 121 130-54 105 49-129 55Z" fill="#a6c7f4" />
       <path d="m165 120 108-45 86 41-109 46Z" fill="none" strokeWidth="1.2" />
-      <path d="m205 120 52-22 44 20-51 23Z" fill="#f2bb9e" strokeWidth="1.1" />
+      <path d="m205 120 52-22 44 20-51 23Z" fill="#dbe9fc" strokeWidth="1.1" />
       <path d="m216 121 37-16m-25 22 37-16m-25 22 36-16" fill="none" strokeWidth="1" />
-      <path d="m288 173 19-8v29l-9-4-10 11Z" fill="#f5ce7d" strokeWidth="1.4" />
+      <path d="m288 173 19-8v29l-9-4-10 11Z" fill="#d5eb9c" strokeWidth="1.4" />
       <g transform="rotate(-17 320 90)">
-        <path d="M309 43h16v83l-8 17-8-17Z" fill="#f2d479" />
+        <path d="M309 43h16v83l-8 17-8-17Z" fill="#d5eb9c" />
         <path d="M309 54h16m-16 72h16m-12-67v62m8-62v62" fill="none" strokeWidth="1.2" />
-        <path d="m313 136 4 7 4-7Z" fill="#183b2f" />
-        <path d="M309 43v-7q8-6 16 0v7Z" fill="#eb9e81" />
+        <path d="m313 136 4 7 4-7Z" fill="#25264f" />
+        <path d="M309 43v-7q8-6 16 0v7Z" fill="#bcabf2" />
       </g>
     </g>
-    <g fill="none" stroke="#22483a" strokeWidth="1.6" strokeLinecap="round">
+    <g fill="none" stroke="#343477" strokeWidth="1.6" strokeLinecap="round">
       <path d="M119 72q-1 20-19 20 18 1 19 19 1-18 18-19-17 0-18-20ZM391 61q0 12-12 12 12 0 12 12 0-12 12-12-12 0-12-12ZM424 146v16m-8-8h16M99 203v13m-6-6h13m285 10 8 7m-3-17 14 2M171 57l-8-8m18 2-2-12" />
       <circle cx="390" cy="193" r="4" fill="url(#hatch)" /><circle cx="151" cy="73" r="3" /><circle cx="416" cy="107" r="3" />
     </g>
-    <g transform="rotate(-9 102 164)"><rect x="45" y="150" width="92" height="25" rx="3" fill="#fbf4db" stroke="#244b3d" /><text x="91" y="166.5" textAnchor="middle" fill="#244b3d" fontFamily="monospace" fontWeight="bold" fontSize="9" letterSpacing="1">STUDY CLUB</text></g>
+    <g transform="rotate(-9 102 164)"><rect x="45" y="150" width="92" height="25" rx="3" fill="#e7f3c6" stroke="#343477" /><text x="91" y="166.5" textAnchor="middle" fill="#25264f" fontFamily="monospace" fontWeight="bold" fontSize="9" letterSpacing="1">STUDY CLUB</text></g>
   </svg>
 }
 
@@ -310,29 +310,29 @@ export default function App() {
 
   const disabled = busy || mode === 'checking'
   const studyDisabled = disabled || !canStudy
-  const navButton = (item) => <button key={item.id} onClick={() => go(item.id)} aria-current={view === item.id ? 'page' : undefined} className={`flex min-h-11 w-full cursor-pointer items-center gap-3 rounded-xl px-3 text-left text-sm font-semibold transition ${view === item.id ? 'bg-[#dcefcf] text-pine' : 'text-[#e1ebe1] hover:bg-[#2b5045]'}`}><Icon name={item.icon} size={18} />{item.title}</button>
+  const navButton = (item) => <button key={item.id} onClick={() => go(item.id)} aria-current={view === item.id ? 'page' : undefined} className={`flex min-h-11 w-full cursor-pointer items-center gap-3 rounded-xl px-3 text-left text-sm font-semibold transition ${view === item.id ? 'bg-[#d9d7ff] text-[#25264f] focus-visible:outline-[#d9d7ff]' : 'text-[#ecedff] hover:bg-[#383967]'}`}><Icon name={item.icon} size={18} />{item.title}</button>
   const taskList = (items) => <ul className="divide-y divide-line">{items.map(item => <li key={item.id} className="flex min-h-15 items-center gap-3 py-2">
     <button aria-label={`Mark ${item.task} ${item.completed ? 'incomplete' : 'complete'}`} aria-pressed={item.completed} disabled={disabled} onClick={() => changeTask(item)} className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-xl hover:bg-mint"><span className={`grid size-5 place-items-center rounded-md border ${item.completed ? 'border-pine bg-pine text-white' : 'border-[#759383]'}`}>{item.completed && <Icon name="check" size={14} />}</span></button>
     <span className={`min-w-0 flex-1 break-words text-sm font-semibold ${item.completed ? 'text-muted line-through' : ''}`}>{item.task}</span>
     <span className="text-right text-sm text-muted">{item.due_date === relativeDate(0) ? 'Today' : item.due_date === relativeDate(1) ? 'Tomorrow' : item.due_date ? new Date(`${item.due_date}T12:00:00`).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : 'No due date'}</span>
     {view === 'planner' && <button disabled={disabled} onClick={() => changeTask(item, true)} aria-label={`Delete ${item.task}`} className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-xl text-muted hover:bg-peach"><Icon name="close" size={16} /></button>}
   </li>)}</ul>
-  return <div className="min-h-screen lg:pl-[238px]">
-    <div aria-hidden="true" className="pointer-events-none fixed inset-x-0 top-0 z-50 h-0.5"><div ref={rail} className="h-full origin-left scale-x-0 bg-[#d48966] motion-reduce:hidden" /></div>
-    <aside className="fixed inset-y-0 left-0 z-30 hidden w-[238px] flex-col overflow-y-auto bg-pine px-4 py-6 lg:flex">
-      <button onClick={() => go('overview')} className="flex min-h-11 cursor-pointer items-center gap-3 px-2 text-left text-white"><span className="grid size-10 place-items-center rounded-[12px] bg-[#dcefcf] text-pine"><Icon name="spark" size={22} /></span><span className="font-display text-[23px] font-bold tracking-[-.06em]">StudySphere<span className="text-[#f3ab89]">.</span></span></button>
-      <p className={`${eyebrow} mb-3 mt-11 px-3 text-[#b4c9ba]`}>Workspace</p>
+  return <div className="min-h-screen bg-canvas text-ink lg:pl-[238px]">
+    <div aria-hidden="true" className="pointer-events-none fixed inset-x-0 top-0 z-50 h-0.5"><div ref={rail} className="h-full origin-left scale-x-0 bg-[#7064c3] motion-reduce:hidden" /></div>
+    <aside className="fixed inset-y-0 left-0 z-30 hidden w-[238px] flex-col overflow-y-auto bg-[#25264f] px-4 py-6 lg:flex">
+      <button onClick={() => go('overview')} className="flex min-h-11 cursor-pointer items-center gap-3 px-2 text-left text-white"><span className="grid size-10 place-items-center rounded-[12px] bg-[#d9d7ff] text-pine"><Icon name="spark" size={22} /></span><span className="font-display text-[23px] font-bold tracking-[-.06em]">StudySphere<span className="text-[#d5eb9c]">.</span></span></button>
+      <p className={`${eyebrow} mb-3 mt-11 px-3 text-[#bfc3e8]`}>Workspace</p>
       <nav aria-label="Workspace" className="space-y-1">{nav.slice(0, 6).map(navButton)}</nav>
-      <p className={`${eyebrow} mb-3 mt-8 px-3 text-[#b4c9ba]`}>Your semester</p>
+      <p className={`${eyebrow} mb-3 mt-8 px-3 text-[#bfc3e8]`}>Your semester</p>
       <nav aria-label="Your semester" className="space-y-1">{nav.slice(6).map(navButton)}</nav>
-      <div className="mt-auto pt-8"><div className="rounded-2xl border border-[#507467] bg-[#25473e] p-3"><div className="flex items-center gap-3"><span className="grid size-9 shrink-0 place-items-center rounded-full bg-peach text-pine"><Icon name="spark" size={17} /></span><div><p className="text-sm font-bold text-white">Student workspace</p><p className="text-sm text-[#d0e0d3]">{online ? 'Backend connected' : mode === 'checking' ? 'Connecting…' : 'Demo session'}</p></div></div></div></div>
+      <div className="mt-auto pt-8"><div className="rounded-2xl border border-[#555685] bg-[#34355e] p-3"><div className="flex items-center gap-3"><span className="grid size-9 shrink-0 place-items-center rounded-full bg-peach text-pine"><Icon name="spark" size={17} /></span><div><p className="text-sm font-bold text-white">Student workspace</p><p className="text-sm text-[#d8dafa]">{online ? 'Backend connected' : mode === 'checking' ? 'Connecting…' : 'Demo session'}</p></div></div></div></div>
     </aside>
 
     <header className="sticky top-0 z-20 border-b border-line bg-canvas/95 backdrop-blur">
       <div className="mx-auto flex min-h-16 max-w-[1440px] items-center justify-between gap-2 px-4 sm:px-8 lg:px-9">
         <div className="flex min-w-0 items-center gap-2 sm:gap-3">
           <button aria-label="Open navigation" onClick={() => setModal('menu')} className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-xl text-pine hover:bg-mint lg:hidden"><Icon name="menu" /></button>
-          <span className="truncate font-display text-lg font-bold tracking-tight text-pine lg:hidden">StudySphere<span className="text-[#9b4c30]">.</span></span>
+          <span className="truncate font-display text-lg font-bold tracking-tight text-pine lg:hidden">StudySphere<span className="text-[#5442a3]">.</span></span>
           <div className="hidden items-center gap-3 text-sm lg:flex"><span className="text-muted">Workspace</span><span className="text-muted">/</span><span className="font-bold">{active.title}</span></div>
         </div>
         <div className="flex shrink-0 items-center gap-2 sm:gap-3">
@@ -345,16 +345,16 @@ export default function App() {
     <main ref={main} tabIndex={-1} className="mx-auto max-w-[1440px] px-4 pb-10 pt-6 outline-none sm:px-8 sm:pt-8 lg:px-9">
       <input ref={upload} type="file" accept=".pdf,application/pdf" className="hidden" onChange={event => { const file = event.currentTarget.files?.[0]; event.currentTarget.value = ''; void uploadFile(file) }} />
       <div role="status" className={notice ? 'fixed inset-x-4 bottom-4 z-40 mx-auto flex max-w-xl items-center justify-between gap-3 rounded-xl bg-pine px-4 py-2 text-sm font-semibold text-white shadow-lg' : 'sr-only'}>
-        {notice}{notice && <button aria-label="Dismiss notification" className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-xl hover:bg-[#2d5547]" onClick={() => setNotice('')}><Icon name="close" size={18} /></button>}
+        {notice}{notice && <button aria-label="Dismiss notification" className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-xl hover:bg-[#393a70]" onClick={() => setNotice('')}><Icon name="close" size={18} /></button>}
       </div>
 
       {view === 'overview' ? <div key="overview" className="motion-safe:animate-arrive">
-        <section aria-labelledby="hero-title" className="relative isolate grid overflow-hidden rounded-[26px] border border-[#c5dab7] bg-[#dcebcf] md:min-h-[302px] md:grid-cols-[1.1fr_.9fr]">
+        <section aria-labelledby="hero-title" className="relative isolate grid overflow-hidden rounded-[26px] border border-[#c5c3ec] bg-[#e0e0fa] bg-linear-to-br from-[#eeebff] to-[#c9d9f8] md:min-h-[302px] md:grid-cols-[1.1fr_.9fr]">
           <div className="relative z-10 p-6 sm:p-9 lg:py-9">
-            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#9fba98] bg-[#ebf4e1] px-3 py-1.5 text-xs font-bold uppercase tracking-[.12em] text-pine"><Icon name="spark" size={13} /> The student workspace</div>
-            <h1 id="hero-title" className={`${heading} text-[clamp(2.65rem,5.5vw,5.15rem)] leading-[.98] text-pine`}>Study smarter.<br /><span className="text-[#3f6853]">Stress less.</span></h1>
-            <p className="mt-4 max-w-[400px] text-sm leading-6 text-[#315246] sm:text-base">From lecture PDFs to last-minute revision, bring your whole study routine together in one calm space.</p>
-            <div className="mt-5 flex flex-wrap gap-2.5"><button disabled={disabled} className={primary} onClick={() => upload.current?.click()}><Icon name="upload" size={17} /> Upload a PDF</button><button disabled={disabled} className={`${secondary} border-[#9fba98] bg-[#ebf4e1]`} onClick={() => void loadSample()}>Try a sample <Icon name="arrow" size={16} /></button></div>
+            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#b4c483] bg-[#e7f3c6] px-3 py-1.5 text-xs font-bold uppercase tracking-[.12em] text-pine"><Icon name="spark" size={13} /> The student workspace</div>
+            <h1 id="hero-title" className={`${heading} text-[clamp(2.65rem,5.5vw,5.15rem)] leading-[.98] text-pine`}>Study smarter.<br /><span className="text-[#51489a]">Stress less.</span></h1>
+            <p className="mt-4 max-w-[400px] text-sm leading-6 text-[#454865] sm:text-base">From lecture PDFs to last-minute revision, bring your whole study routine together in one calm space.</p>
+            <div className="mt-5 flex flex-wrap gap-2.5"><button disabled={disabled} className={primary} onClick={() => upload.current?.click()}><Icon name="upload" size={17} /> Upload a PDF</button><button disabled={disabled} className={`${button} border border-[#a4a8cd] bg-[#f4f2ff] text-[#25264f] hover:bg-[#e6e4fb]`} onClick={() => void loadSample()}>Try a sample <Icon name="arrow" size={16} /></button></div>
           </div>
           <div className="relative -mt-6 h-44 px-3 sm:h-56 md:-ml-14 md:mt-0 md:h-full md:px-0 lg:-ml-10"><div className="absolute inset-0 sm:inset-x-4 md:inset-0"><HeroArtwork /></div></div>
         </section>
@@ -386,7 +386,7 @@ export default function App() {
           {tasks.some(item => !item.completed) ? taskList(tasks.filter(item => !item.completed).sort((a, b) => a.due_date.localeCompare(b.due_date)).slice(0, 3)) : <p className="mt-4 text-sm text-muted">Nothing due. Add a study task in your planner.</p>}
         </section>
       </div> : <div key={view} className="motion-safe:animate-arrive">
-        <div className="mb-6 rounded-[26px] border border-[#c5dab7] bg-[#dcebcf] p-6 sm:p-9">
+        <div className="mb-6 rounded-[26px] border border-[#c5c3ec] bg-[#e0e0fa] p-6 sm:p-9">
           <span className="mb-3 grid size-11 place-items-center rounded-xl bg-paper text-pine"><Icon name={active.icon} /></span>
           <h1 className={`${heading} text-4xl text-pine sm:text-5xl`}>{active.title}</h1>
           <p className="mt-3 max-w-xl text-sm leading-6 text-muted sm:text-base">{tools.find(tool => tool.id === view)?.description || 'See how your practice adds up over time.'}</p>
@@ -432,7 +432,7 @@ export default function App() {
           {view === 'progress' && <>
             <h2 className={`${heading} text-2xl`}>Quiz performance</h2>
             <div className="my-5 grid gap-3 sm:grid-cols-2"><div className="rounded-2xl bg-mint p-4"><p className="text-sm text-muted">Quizzes completed</p><p className={`${heading} mt-1 text-3xl`}>{scores.length}</p></div><div className="rounded-2xl bg-lilac p-4"><p className="text-sm text-muted">Average score</p><p className={`${heading} mt-1 text-3xl`}>{scores.length ? `${average}%` : '—'}</p></div></div>
-            {scores.length ? <ol className="space-y-3" aria-label="Recent quiz scores">{scores.slice(-8).map((score, index) => <li key={index} className="grid grid-cols-[auto_1fr_auto] items-center gap-3 text-sm"><span>Quiz {Math.max(0, scores.length - 8) + index + 1}</span><div className="h-2 overflow-hidden rounded-full bg-mint"><div className="h-full rounded-full bg-[#47755d]" style={{ width: `${Math.max(0, Math.min(100, score.percentage))}%` }} /></div><span className="min-w-10 text-right font-bold">{score.percentage}%</span></li>)}</ol> : <p className="text-sm text-muted">Take a quiz to start tracking your results.</p>}
+            {scores.length ? <ol className="space-y-3" aria-label="Recent quiz scores">{scores.slice(-8).map((score, index) => <li key={index} className="grid grid-cols-[auto_1fr_auto] items-center gap-3 text-sm"><span>Quiz {Math.max(0, scores.length - 8) + index + 1}</span><div className="h-2 overflow-hidden rounded-full bg-lilac"><div className="h-full rounded-full bg-[#5852a4]" style={{ width: `${Math.max(0, Math.min(100, score.percentage))}%` }} /></div><span className="min-w-10 text-right font-bold">{score.percentage}%</span></li>)}</ol> : <p className="text-sm text-muted">Take a quiz to start tracking your results.</p>}
           </>}
         </section>
       </div>}
